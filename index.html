@@ -21,6 +21,10 @@
     <!-- FontAwesome 6 Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Librería QR para generar y escanear códigos QR de puntos -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -94,6 +98,22 @@
             border-radius: 255px 25px 225px 25px/25px 225px 25px 255px;
         }
 
+        /* Estilo VIP Dorado Sutil (Top 3 Podio) */
+        .vip-gold-card {
+            background: linear-gradient(155deg, rgba(212, 175, 55, 0.075) 0%, rgba(19, 19, 29, 0.97) 58%, rgba(180, 140, 45, 0.05) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.34);
+            box-shadow: 0 8px 26px -12px rgba(212, 175, 55, 0.18);
+        }
+        .vip-gold-card:hover {
+            border-color: rgba(230, 194, 82, 0.65);
+            box-shadow: 0 14px 32px -10px rgba(212, 175, 55, 0.28);
+        }
+        .vip-gold-badge {
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            color: #e6c667;
+        }
+
         /* 3D Flip Card Styles */
         .perspective-1000 {
             perspective: 1000px;
@@ -135,7 +155,7 @@
             50% { opacity: 0.38; filter: blur(48px); }
         }
 
-        /* Bell Notification Signal Pulse (Más sereno y suave) */
+        /* Bell Notification Signal Pulse */
         @keyframes bellSignalRing {
             0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(224, 62, 62, 0.45); }
             20% { transform: scale(1.07) rotate(8deg); }
@@ -150,7 +170,7 @@
             color: #ffffff !important;
         }
 
-        /* Transiciones suaves para modales, recordatorios y pasos */
+        /* Transiciones suaves */
         @keyframes modalCalmFadeIn {
             from { opacity: 0; transform: translateY(10px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -167,7 +187,7 @@
             animation: stepFadeSlide 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Portal Warp Transition Animation (Extended & Hyper-Dynamic) */
+        /* Portal Warp Transition Animation */
         @keyframes warpTunnel {
             0% { transform: scale(0.05) rotate(0deg); opacity: 0; border-width: 10px; }
             25% { opacity: 1; }
@@ -207,7 +227,7 @@
             0% { transform: scale(0.75) rotate(-4deg) translateY(16px); opacity: 0; }
             30% { transform: scale(1.03) rotate(0deg) translateY(0); opacity: 1; }
             75% { transform: scale(1) rotate(0deg) translateY(0); opacity: 1; }
-            100% { transform: scale(1.08) translateY(-10px); opacity: 0; }
+            100% { scale(1.08) translateY(-10px); opacity: 0; }
         }
         .ticket-unlock-anim {
             animation: ticketPopFloat 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -235,6 +255,13 @@
         .dynamic-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 14px 32px -10px rgba(224, 62, 62, 0.16);
+        }
+
+        /* Contenedor QR generado */
+        #host-qr-render-box img,
+        #host-qr-render-box canvas {
+            margin: 0 auto;
+            border-radius: 12px;
         }
 
         /* Custom Scrollbar styled for notepad */
@@ -835,7 +862,6 @@
          ============================================================================ -->
     <div id="ticket-002-transition-overlay" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/95 backdrop-blur-xl px-4 pointer-events-none">
         <div class="ticket-unlock-anim relative w-full max-w-sm rounded-3xl bg-brand-dark border-2 border-dashed border-brand-red p-8 text-center shadow-2xl shadow-brand-red/25 notebook-card space-y-4">
-            <!-- Muescas laterales estilo ticket físico -->
             <div class="w-6 h-6 rounded-full bg-black border-r-2 border-brand-red absolute -left-3.5 top-1/2 -translate-y-1/2"></div>
             <div class="w-6 h-6 rounded-full bg-black border-l-2 border-brand-red absolute -right-3.5 top-1/2 -translate-y-1/2"></div>
 
@@ -858,10 +884,9 @@
     </div>
 
     <!-- ============================================================================
-         LANDING PAGE DEDICADA: EVENTO #002 (ESTILO MINIMALISTA Y DIRECTO PARA COMPRAR)
+         LANDING PAGE DEDICADA: EVENTO #002
          ============================================================================ -->
     <div id="evento-002-landing-page" class="fixed inset-0 z-[75] hidden flex-col bg-brand-black notebook-grid text-white overflow-y-auto overflow-x-hidden selection:bg-brand-red">
-        <!-- Sticky Top Header Minimalista -->
         <div class="sticky top-0 z-40 bg-brand-black/95 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
             <button type="button" onclick="closeEvento002Landing()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-gray-300 hover:text-white flex items-center space-x-2 transition-all cursor-pointer">
                 <i class="fa-solid fa-arrow-left text-brand-lightRed"></i>
@@ -877,10 +902,7 @@
             </a>
         </div>
 
-        <!-- Contenido Minimalista de la Landing del Evento #002 -->
         <div class="max-w-2xl w-full mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-12">
-
-            <!-- Hero Minimalista -->
             <div class="text-center space-y-5">
                 <span class="inline-block px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-brand-lightRed font-mono text-xs uppercase tracking-widest">
                     Acceso limitado • 15 personas en total
@@ -890,7 +912,6 @@
                     EVENTO #002
                 </h1>
 
-                <!-- Imagen de colaboración añadida -->
                 <div class="max-w-md mx-auto pt-1">
                     <a href="https://ibb.co/chwBCGm8" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-2xl border border-white/10 shadow-xl">
                         <img src="https://i.ibb.co/ZzSjYnZg/Crear-colaboracion-de-dos-logos-57e58fcb.jpg" alt="Crear-colaboracion-de-dos-logos-57e58fcb" border="0" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x340/13131d/ffffff?text=EVENTO+%23002'">
@@ -902,12 +923,10 @@
                 </p>
             </div>
 
-            <!-- Programa Minimalista (Todos los puntos con el mismo estilo limpio y equilibrado) -->
             <div class="space-y-4 text-left">
                 <span class="block text-xs font-mono uppercase tracking-widest text-gray-400">Qué haremos en el encuentro</span>
 
                 <div class="divide-y divide-white/10 rounded-2xl bg-brand-dark/80 border border-white/10">
-                    <!-- Punto 1: 3 Charlas -->
                     <div class="p-5 sm:p-6 flex items-start space-x-4">
                         <span class="font-mono text-xs font-bold text-brand-lightRed pt-1">01</span>
                         <div class="space-y-1">
@@ -918,7 +937,6 @@
                         </div>
                     </div>
 
-                    <!-- Punto 2: Coworking -->
                     <div class="p-5 sm:p-6 flex items-start space-x-4">
                         <span class="font-mono text-xs font-bold text-brand-lightRed pt-1">02</span>
                         <div class="space-y-1">
@@ -929,7 +947,6 @@
                         </div>
                     </div>
 
-                    <!-- Punto 3: Presentación app myflow (mismo estilo minimalista que el resto) -->
                     <div class="p-5 sm:p-6 flex items-start space-x-4">
                         <span class="font-mono text-xs font-bold text-brand-lightRed pt-1">03</span>
                         <div class="space-y-1">
@@ -942,7 +959,6 @@
                 </div>
             </div>
 
-            <!-- BLOQUE DIRECTO DE COMPRA DE ENTRADA ÚNICA (10€) -->
             <div id="comprar-entrada-002" class="p-6 sm:p-8 rounded-2xl bg-brand-dark/90 border border-white/15 text-left space-y-6">
                 <div class="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
                     <div class="space-y-1">
@@ -955,12 +971,10 @@
                     </div>
                 </div>
 
-                <!-- Aviso transparente minimalista -->
                 <p class="text-xs text-gray-400 leading-relaxed border-l-2 border-brand-red/60 pl-3.5">
                     Este evento <strong class="text-gray-200">no tiene beneficio ninguno</strong>; el importe es únicamente para cubrir los gastos totales de hacer el evento.
                 </p>
 
-                <!-- Formulario Directo de Compra -->
                 <div id="evento-002-tickets-form-box" class="space-y-4">
                     <form onsubmit="handleBuyEvento002Ticket(event)" class="space-y-4">
                         <input type="hidden" name="ticket_option" value="10€ - Acceso coworking + café + bocata de jamón serrano">
@@ -989,7 +1003,6 @@
                     </form>
                 </div>
 
-                <!-- Caja SOLD OUT cuando se llenan las 15 plazas -->
                 <div id="evento-002-soldout-box" class="hidden p-8 rounded-xl bg-black/50 text-white text-center space-y-2 border border-white/10">
                     <span class="text-xs font-mono text-brand-lightRed uppercase">15 / 15 Plazas Completas</span>
                     <h4 class="text-3xl font-black uppercase tracking-tight">SOLD OUT</h4>
@@ -999,7 +1012,6 @@
                 </div>
             </div>
 
-            <!-- Ubicación y botón de Maps al final (estilo minimalista) -->
             <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
                 <div class="space-y-1">
                     <span class="block text-[11px] font-mono uppercase tracking-wider text-gray-500">Ubicación y Horario</span>
@@ -1011,15 +1023,12 @@
                     <span>Abrir en Maps</span>
                 </a>
             </div>
-
         </div>
     </div>
 
     <!-- FOOTER WITH SIGNATURE, PHOTO LOGO & SEO TEXT -->
     <footer class="border-t border-white/5 bg-brand-black py-14 px-6 text-center relative z-10 pl-10 md:pl-20">
         <div class="max-w-4xl mx-auto flex flex-col items-center space-y-8">
-
-            <!-- Foto Logo en el Footer -->
             <div class="flex flex-col items-center space-y-3">
                 <a href="https://ibb.co/5VJFZbQ" target="_blank" rel="noopener noreferrer">
                     <img src="https://i.ibb.co/HQ9dZ5c/Logo-with-penguin-for-entrepreneurs-202606021533.jpg" 
@@ -1030,7 +1039,6 @@
                 </a>
             </div>
 
-            <!-- Bloque SEO Semántico Solicitado -->
             <div class="max-w-3xl mx-auto p-7 rounded-2xl bg-brand-dark/60 border border-white/5 text-left space-y-3.5 text-xs sm:text-sm text-gray-400 leading-relaxed">
                 <h2 class="text-sm sm:text-base font-extrabold text-white uppercase tracking-wide">
                     Comunidad de Jóvenes Emprendedores en España | Eventos y Networking
@@ -1234,7 +1242,7 @@
     </div>
 
     <!-- ============================================================================
-         PORTAL WARP ANIMATION OVERLAY ("TRANSPORTARSE A OTRO MUNDO")
+         PORTAL WARP ANIMATION OVERLAY
          ============================================================================ -->
     <div id="portal-warp-overlay" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black overflow-hidden pointer-events-none">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(224,62,62,0.22)_0%,rgba(5,5,7,0.96)_60%,#000000_100%)]"></div>
@@ -1306,6 +1314,12 @@
 
             <!-- User Auth / Actions Right Controls -->
             <div class="flex items-center space-x-1.5 sm:space-x-2.5 shrink-0">
+                <!-- Botón Escanear QR de Puntos (Visible para usuarios logueados) -->
+                <button id="nav-scan-qr-btn" onclick="openQrScannerModal()" class="hidden px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-black items-center space-x-1.5 transition-all shrink-0" title="Escanear QR de Puntos">
+                    <i class="fa-solid fa-qrcode text-emerald-400"></i>
+                    <span class="hidden md:inline">Escanear QR</span>
+                </button>
+
                 <!-- Host Exclusive Button -->
                 <button id="host-admin-btn" onclick="openHostDashboardModal()" class="hidden px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-brand-red/15 border border-brand-red/40 text-white text-xs font-black items-center space-x-1.5 transition-all hover:bg-brand-red/25 shrink-0" title="Panel Anfitrión">
                     <i class="fa-solid fa-crown text-brand-lightRed"></i>
@@ -1394,23 +1408,27 @@
                 </p>
             </div>
 
-            <!-- MINIMALIST 2-COLUMN RULES: POINTS (ORDENADO DE MÁS A MENOS: 10, 5, 0.5) & PODIUM vs FLOWREROS -->
+            <!-- MINIMALIST 2-COLUMN RULES: POINTS (ORDENADO DE MÁS A MENOS: 10, 5, 2.5, 0.5) & PODIUM vs FLOWREROS -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Box 1: Points (Ordenado de más a menos puntos) -->
-                <div class="p-6 sm:p-8 rounded-2xl bg-brand-softSurface text-gray-100 border border-brand-softRedBorder space-y-4 dynamic-card shadow-lg">
+                <!-- Box 1: Points (Ordenado de más a menos puntos: +10, +5, +2,5, +0,5) -->
+                <div class="p-6 sm:p-8 rounded-2xl bg-brand-softSurface text-gray-100 border border-brand-softRedBorder space-y-3.5 dynamic-card shadow-lg">
                     <div class="flex items-center space-x-2.5">
                         <span class="w-2.5 h-2.5 rounded-full bg-brand-lightRed"></span>
                         <p class="text-xs font-mono uppercase tracking-wider text-brand-lightRed font-black">Cómo sumar puntos (De más a menos)</p>
                     </div>
-                    <div class="flex items-center justify-between text-xs sm:text-sm py-3 border-b border-white/10 font-medium gap-3">
+                    <div class="flex items-center justify-between text-xs sm:text-sm py-2.5 border-b border-white/10 font-medium gap-3">
                         <span class="text-gray-200 leading-snug">Venir al viaje</span>
                         <span class="font-mono font-bold text-brand-lightRed bg-brand-red/15 border border-brand-red/30 px-3 py-1 rounded-lg shrink-0">+10 pts</span>
                     </div>
-                    <div class="flex items-center justify-between text-xs sm:text-sm py-3 border-b border-white/10 font-medium gap-3">
+                    <div class="flex items-center justify-between text-xs sm:text-sm py-2.5 border-b border-white/10 font-medium gap-3">
                         <span class="text-gray-200 leading-snug">Asistir a 1 evento myflow</span>
                         <span class="font-mono font-bold text-brand-lightRed bg-brand-red/15 border border-brand-red/30 px-3 py-1 rounded-lg shrink-0">+5 pts</span>
                     </div>
-                    <div class="flex items-center justify-between text-xs sm:text-sm py-3 font-medium gap-3">
+                    <div class="flex items-center justify-between text-xs sm:text-sm py-2.5 border-b border-white/10 font-medium gap-3">
+                        <span class="text-gray-200 leading-snug">Recomendar a un amigo emprendedor y que venga a un evento</span>
+                        <span class="font-mono font-bold text-brand-lightRed bg-brand-red/15 border border-brand-red/30 px-3 py-1 rounded-lg shrink-0">+2,5 pts</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs sm:text-sm py-2.5 font-medium gap-3">
                         <span class="text-gray-200 leading-snug">Ayudar al problema actual de un compañero</span>
                         <span class="font-mono font-bold text-brand-lightRed bg-brand-red/15 border border-brand-red/30 px-3 py-1 rounded-lg shrink-0">+0,5 pts</span>
                     </div>
@@ -1427,6 +1445,7 @@
                             <span class="text-brand-lightRed">★</span>
                             <span>Podio (Top 1 al 15)</span>
                         </p>
+                        <p class="text-gray-300">• Top 1 al 3 son <strong class="text-[#e6c667]">VIP</strong> con ventajas exclusivas</p>
                         <p class="text-gray-300">• Conectar de forma privada a través del contacto del usuario</p>
                         <p class="text-gray-300">• Derecho a voto</p>
                     </div>
@@ -1439,26 +1458,92 @@
             </div>
 
             <!-- ==========================================
-                 TOP 3 PODIO (CON LA CORONA DEL LOGO)
+                 TOP 3 PODIO VIP (COLOR DORADO SUTIL + NOTA INTERACTIVA)
                  ========================================== -->
             <div class="space-y-6">
-                <div class="flex items-center justify-center space-x-3 py-2.5 px-6 rounded-2xl bg-brand-softSurface border border-brand-softRedBorder w-fit mx-auto shadow-md">
-                    <svg viewBox="0 0 150 85" class="w-8 h-6 shrink-0" fill="none">
-                        <g stroke="#e03e3e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="16" cy="23" r="4.5" fill="#e03e3e" stroke="none" />
-                            <circle cx="75" cy="10" r="5" fill="#e03e3e" stroke="none" />
-                            <circle cx="134" cy="23" r="4.5" fill="#e03e3e" stroke="none" />
-                            <path d="M 30 72 L 16 36 L 67 72" />
-                            <path d="M 83 72 L 134 36 L 120 72" />
-                            <path d="M 16 36 L 75 74 L 134 36" />
-                            <path d="M 30 72 L 75 20 L 120 72" />
-                            <path d="M 30 72 L 120 72" />
-                        </g>
-                    </svg>
-                    <h2 class="text-lg sm:text-2xl font-black uppercase tracking-wider text-white">
-                        Top 3 podio
-                    </h2>
+                <div class="flex flex-col items-center space-y-3">
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <div class="flex items-center space-x-3 py-2.5 px-6 rounded-2xl bg-[#191712] border border-[#d4af37]/35 shadow-md">
+                            <svg viewBox="0 0 150 85" class="w-8 h-6 shrink-0" fill="none">
+                                <g stroke="#d4af37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="16" cy="23" r="4.5" fill="#d4af37" stroke="none" />
+                                    <circle cx="75" cy="10" r="5" fill="#d4af37" stroke="none" />
+                                    <circle cx="134" cy="23" r="4.5" fill="#d4af37" stroke="none" />
+                                    <path d="M 30 72 L 16 36 L 67 72" />
+                                    <path d="M 83 72 L 134 36 L 120 72" />
+                                    <path d="M 16 36 L 75 74 L 134 36" />
+                                    <path d="M 30 72 L 75 20 L 120 72" />
+                                    <path d="M 30 72 L 120 72" />
+                                </g>
+                            </svg>
+                            <h2 class="text-lg sm:text-2xl font-black uppercase tracking-wider text-white">
+                                Top 3 Podio <span class="text-[#e6c667]">VIP</span>
+                            </h2>
+                        </div>
+
+                        <!-- Nota interactiva: ¿Qué incluye ser VIP? -->
+                        <button type="button" onclick="toggleVipInfoNote()" class="px-4 py-2.5 rounded-2xl bg-[#191712] hover:bg-[#242017] border border-dashed border-[#d4af37]/50 text-[#e6c667] font-hand text-xl sm:text-2xl font-bold flex items-center space-x-2 transition-all shadow-md cursor-pointer group">
+                            <i class="fa-regular fa-note-sticky text-sm text-[#d4af37]"></i>
+                            <span>¿Qué incluye ser VIP?</span>
+                            <i id="vip-note-chevron" class="fa-solid fa-chevron-down text-xs text-[#d4af37] transition-transform duration-300"></i>
+                        </button>
+                    </div>
+
+                    <!-- Nota desplegable con ventajas VIP -->
+                    <div id="vip-benefits-note-box" class="hidden max-w-2xl w-full p-6 sm:p-7 rounded-2xl bg-[#14120e]/95 border-2 border-dashed border-[#d4af37]/45 text-left space-y-3 shadow-xl calm-enter relative">
+                        <div class="flex items-center justify-between gap-2 border-b border-[#d4af37]/20 pb-2.5">
+                            <span class="font-hand text-2xl sm:text-3xl text-[#e6c667] font-bold flex items-center gap-2">
+                                <i class="fa-solid fa-crown text-sm text-[#d4af37]"></i>
+                                <span>Ventajas de estar en el Top 3 VIP</span>
+                            </span>
+                            <button type="button" onclick="toggleVipInfoNote()" class="text-gray-400 hover:text-white p-1.5 rounded-lg bg-white/5 text-xs">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">
+                            Al ser <strong class="text-[#e6c667]">VIP (solo 3 puestos disponibles)</strong>, tienes ventajas exclusivas en los eventos y un mayor poder de decisión dentro de ellos. Las ventajas van cambiando y <strong class="text-white">pueden ser 1 de algunas de todas estas opciones</strong>:
+                        </p>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-gray-300">
+                            <li class="p-3 rounded-xl bg-white/[0.03] border border-[#d4af37]/20 flex items-start space-x-2.5">
+                                <span class="text-[#d4af37] mt-0.5">✦</span>
+                                <span>Una mejor habitación en el viaje</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-white/[0.03] border border-[#d4af37]/20 flex items-start space-x-2.5">
+                                <span class="text-[#d4af37] mt-0.5">✦</span>
+                                <span>Un pequeño regalo en cada evento</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-white/[0.03] border border-[#d4af37]/20 flex items-start space-x-2.5">
+                                <span class="text-[#d4af37] mt-0.5">✦</span>
+                                <span>Un descuento especial en experiencias</span>
+                            </li>
+                            <li class="p-3 rounded-xl bg-white/[0.03] border border-[#d4af37]/20 flex items-start space-x-2.5">
+                                <span class="text-[#d4af37] mt-0.5">✦</span>
+                                <span>Una entrada gratuita para un evento de emprendimiento...</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
+
+                <!-- Aviso visible si el usuario logueado aún no ha completado su perfil -->
+                <div id="incomplete-profile-podium-banner" class="hidden max-w-3xl mx-auto p-5 sm:p-6 rounded-2xl bg-amber-500/10 border-2 border-amber-500/45 shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 calm-enter">
+                    <div class="flex items-start space-x-3.5 text-left">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-user-pen text-lg"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="text-sm sm:text-base font-black text-white uppercase tracking-wide">
+                                Completa tu perfil para salir en el podio
+                            </h4>
+                            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                                Aún no apareces en el ranking porque te falta rellenar tus datos (sector, qué aportas, qué necesitas y un contacto).
+                            </p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openEditProfileModal()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-black text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 cursor-pointer">
+                        Completar perfil ahora
+                    </button>
+                </div>
+
                 <div id="top-3-podium-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"></div>
             </div>
 
@@ -1521,6 +1606,41 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="polls-container"></div>
             </div>
 
+        </div>
+    </div>
+
+    <!-- ============================================================================
+         MODAL: ESCÁNER DE CÓDIGOS QR DE PUNTOS (PARA USUARIOS EN EVENTOS)
+         ============================================================================ -->
+    <div id="qr-scanner-modal" class="fixed inset-0 z-[105] hidden items-center justify-center px-4 py-6 bg-black/95 backdrop-blur-md">
+        <div class="relative w-full max-w-md rounded-3xl bg-brand-dark border border-emerald-500/40 p-6 sm:p-8 shadow-2xl space-y-5 calm-enter text-center">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-qrcode text-emerald-400"></i>
+                    <h3 class="text-base sm:text-lg font-black text-white uppercase">Escanear QR de Puntos</h3>
+                </div>
+                <button type="button" onclick="closeQrScannerModal()" class="text-gray-400 hover:text-white p-2 rounded-lg bg-white/5">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                Apunta con la cámara al código QR mostrado por el anfitrión en el evento para sumar tus <strong class="text-emerald-400">+5 pts</strong> o <strong class="text-emerald-400">+10 pts</strong> al instante.
+            </p>
+
+            <!-- Visor de cámara QR -->
+            <div id="qr-reader-container" class="w-full rounded-2xl overflow-hidden bg-black border border-white/15 min-h-[240px] flex items-center justify-center"></div>
+
+            <!-- Alternativa manual por si el móvil no da permiso de cámara -->
+            <form onsubmit="handleManualQrCodeSubmit(event)" class="pt-3 border-t border-white/10 space-y-2.5 text-left">
+                <label class="block text-[11px] font-mono uppercase text-gray-400">¿Problemas con la cámara? Introduce el código del QR:</label>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="manual-qr-code-input" placeholder="Ej: MF-5PTS-..." class="flex-1 bg-black/70 border border-white/15 focus:border-emerald-400 rounded-xl px-3.5 py-2.5 text-xs font-mono text-white uppercase focus:outline-none">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs uppercase shrink-0">
+                        Canjear
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1840,13 +1960,21 @@
                         <textarea id="prof-need" rows="2" required class="w-full bg-black/60 border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:border-brand-red focus:outline-none leading-relaxed" placeholder="Explica tu problema actual, qué perfil buscas o qué bloqueo tienes ahora mismo..."></textarea>
                     </div>
 
+                    <!-- CONTACTO OBLIGATORIO: MÍNIMO TELÉFONO/WHATSAPP O CORREO -->
                     <div class="space-y-3 pt-3 border-t border-white/10">
-                        <span class="block text-xs font-bold text-gray-400">Opciones de contacto (Solo podrán verte y escribirte los del Top 15)</span>
+                        <div class="flex flex-col space-y-1">
+                            <span class="block text-xs font-bold text-white">
+                                Opciones de contacto <span class="text-brand-lightRed">*</span>
+                            </span>
+                            <span class="text-[11px] text-gray-400">
+                                Obligatorio rellenar al menos tu <strong class="text-gray-200">número de teléfono (WhatsApp)</strong> o tu <strong class="text-gray-200">correo de contacto</strong>. Solo podrán verte y escribirte los del Top 15.
+                            </span>
+                        </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <input type="text" id="prof-linkedin" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" placeholder="LinkedIn (URL o usuario)">
-                            <input type="text" id="prof-whatsapp" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" placeholder="WhatsApp (Ej: 34600000000)">
-                            <input type="text" id="prof-instagram" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" placeholder="Instagram (@usuario)">
-                            <input type="email" id="prof-contact-email" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white" placeholder="Correo de contacto B2B (Opcional)">
+                            <input type="tel" id="prof-whatsapp" class="w-full bg-black/60 border border-brand-red/40 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none" placeholder="Teléfono / WhatsApp (Obligatorio o Email)">
+                            <input type="email" id="prof-contact-email" class="w-full bg-black/60 border border-brand-red/40 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none" placeholder="Correo de contacto (Obligatorio o Teléfono)">
+                            <input type="text" id="prof-linkedin" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-brand-red focus:outline-none" placeholder="LinkedIn (URL o usuario - Opcional)">
+                            <input type="text" id="prof-instagram" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:border-brand-red focus:outline-none" placeholder="Instagram (@usuario - Opcional)">
                         </div>
                     </div>
 
@@ -1892,7 +2020,7 @@
                     <p id="modal-member-ai-bio" class="text-xs sm:text-sm text-gray-100 leading-relaxed font-medium"></p>
                 </div>
 
-                <!-- EXCLUSIVO ANFITRIÓN: CONTROL MANUAL DE PUNTOS + ELIMINAR DEL PODIO / EXPULSAR -->
+                <!-- EXCLUSIVO ANFITRIÓN: CONTROL MANUAL DE PUNTOS + ELIMINAR DEL PODIO / EXPULSIÓN -->
                 <div id="modal-host-points-control" class="hidden p-5 rounded-2xl bg-brand-softSurface text-white border border-brand-softRedBorder space-y-4 shadow-xl">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-mono uppercase font-black text-brand-lightRed flex items-center space-x-1.5">
@@ -1905,6 +2033,7 @@
                     <div class="flex flex-wrap gap-2">
                         <button type="button" onclick="hostModifyMemberPoints(10)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-brand-red text-white font-mono text-xs font-bold transition-colors">+10 pts (Viaje)</button>
                         <button type="button" onclick="hostModifyMemberPoints(5)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-brand-red text-white font-mono text-xs font-bold transition-colors">+5 pts (Evento)</button>
+                        <button type="button" onclick="hostModifyMemberPoints(2.5)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-brand-red text-white font-mono text-xs font-bold transition-colors">+2.5 pts (Amigo)</button>
                         <button type="button" onclick="hostModifyMemberPoints(0.5)" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-brand-red text-white font-mono text-xs font-bold transition-colors">+0.5 pts (Ayuda)</button>
                         <button type="button" onclick="hostModifyMemberPoints(-0.5)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 font-mono text-xs font-bold transition-colors">-0.5 pts</button>
                         <button type="button" onclick="hostModifyMemberPoints(-5)" class="px-3 py-2 rounded-lg bg-white/5 hover:bg-white/15 text-gray-300 font-mono text-xs font-bold transition-colors">-5 pts</button>
@@ -2016,14 +2145,14 @@
     </div>
 
     <!-- ============================================================================
-         MODAL EXCLUSIVO DEL ANFITRIÓN (myflowxx@gmail.com)
+         MODAL EXCLUSIVO DEL ANFITRIÓN (myflowxx@gmail.com) + GENERADOR QR 5 Y 10 PUNTOS
          ============================================================================ -->
     <div id="host-dashboard-modal" class="fixed inset-0 z-[95] hidden items-center justify-center px-3 sm:px-5 py-6 bg-black/95 backdrop-blur-md">
         <div class="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl bg-brand-dark border border-brand-softRedBorder shadow-2xl overflow-hidden calm-enter">
             <div class="p-6 border-b border-white/10 flex items-center justify-between gap-3">
                 <div>
                     <h3 class="text-base sm:text-lg font-black text-white uppercase">Panel del Anfitrión</h3>
-                    <p class="text-xs text-gray-400 mt-0.5">myflowxx@gmail.com • Gestión de puntos, expulsiones, dudas (+0,5 pts) y aforo</p>
+                    <p class="text-xs text-gray-400 mt-0.5">myflowxx@gmail.com • QR de puntos, gestión de podio, dudas (+0,5 pts) y aforo</p>
                 </div>
                 <button onclick="closeHostDashboardModal()" class="text-gray-400 hover:text-white p-2 rounded-lg bg-white/5 shrink-0">
                     <i class="fa-solid fa-xmark"></i>
@@ -2031,6 +2160,51 @@
             </div>
 
             <div class="p-6 sm:p-7 overflow-y-auto space-y-7 text-left">
+                <!-- GENERADOR DE QR DE 5 Y 10 PUNTOS PARA ESCANEAR -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-emerald-500/10 via-brand-softSurface to-brand-red/10 border border-emerald-500/35 space-y-4 shadow-xl">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="space-y-1">
+                            <span class="inline-flex items-center space-x-1.5 text-xs font-mono uppercase font-black text-emerald-400">
+                                <i class="fa-solid fa-qrcode"></i>
+                                <span>Generar QR para Escanear (5 y 10 Puntos)</span>
+                            </span>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Genera un código QR único para que los asistentes lo escaneen con su móvil y sumen puntos automáticamente en tiempo real.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="generateHostPointsQr(5)" class="py-3.5 px-4 rounded-xl bg-brand-red hover:bg-brand-lightRed text-white font-black text-xs sm:text-sm uppercase tracking-wide shadow-lg shadow-brand-red/20 transition-all flex items-center justify-center space-x-2 cursor-pointer">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Generar QR +5 Puntos (Evento)</span>
+                        </button>
+                        <button type="button" onclick="generateHostPointsQr(10)" class="py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs sm:text-sm uppercase tracking-wide shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center space-x-2 cursor-pointer">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Generar QR +10 Puntos (Viaje)</span>
+                        </button>
+                    </div>
+
+                    <!-- Contenedor visual del QR generado -->
+                    <div id="host-qr-display-wrapper" class="hidden pt-4 border-t border-white/10 flex-col items-center text-center space-y-3 calm-enter">
+                        <span id="host-qr-points-badge" class="px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-black uppercase">
+                            QR Activo: +5 Puntos
+                        </span>
+                        <div class="p-4 rounded-2xl bg-white shadow-2xl inline-block">
+                            <div id="host-qr-render-box"></div>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-xs text-gray-300">Código manual de respaldo:</p>
+                            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-black/70 border border-white/15">
+                                <span id="host-qr-code-text" class="font-mono text-xs sm:text-sm font-black text-white tracking-wider"></span>
+                                <button type="button" onclick="copyGeneratedQrCode()" class="text-brand-lightRed hover:text-white text-xs" title="Copiar código">
+                                    <i class="fa-solid fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="p-5 rounded-2xl bg-brand-softSurface border border-brand-softRedBorder text-gray-100 font-bold text-xs sm:text-sm flex items-center justify-between gap-4">
                     <div class="space-y-1">
                         <p class="font-black uppercase text-brand-lightRed">Gestión manual de puntos, Podio 3 y Expulsiones</p>
@@ -2140,6 +2314,24 @@
         };
 
         const ADMIN_PHONE = "34623179849";
+
+        // ==========================================
+        // NOTA DESPLEGABLE ¿QUÉ INCLUYE SER VIP?
+        // ==========================================
+        function toggleVipInfoNote() {
+            const box = document.getElementById('vip-benefits-note-box');
+            const chevron = document.getElementById('vip-note-chevron');
+            if (!box) return;
+            const isHidden = box.classList.contains('hidden');
+            if (isHidden) {
+                box.classList.remove('hidden');
+                if (chevron) chevron.style.transform = 'rotate(180deg)';
+            } else {
+                box.classList.add('hidden');
+                if (chevron) chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+        window.toggleVipInfoNote = toggleVipInfoNote;
 
         // ==========================================
         // BANNER DE ACEPTAR COOKIES
@@ -2624,7 +2816,7 @@
         window.verifyEventOrHostCode = verifyEventOrHostCode;
 
         // ==========================================
-        // LÓGICA EVENTO #002 (LANDING PAGE DEDICADA DIRECTA PARA COMPRAR)
+        // LÓGICA EVENTO #002
         // ==========================================
         const EVENTO_002_MAX_TICKETS = 15;
         const BIZUM_NUMBER = "623179849";
@@ -3036,10 +3228,202 @@
         let networkingWorldUnlockedInSession = false;
         let hostNotifiedOverdueInSession = false;
         let previousRanksMap = {};
+        let lastGeneratedQrCodeStr = "";
+        let html5QrScannerInstance = null;
 
         window.isCurrentHostLoggedIn = function() {
             return Boolean(currentUser && (currentUser.email || '').toLowerCase() === HOST_EMAIL.toLowerCase());
         };
+
+        // ==========================================
+        // GENERADOR Y ESCÁNER DE QR DE 5 Y 10 PUNTOS
+        // ==========================================
+        async function generateHostPointsQr(pointsValue) {
+            if (!window.isCurrentHostLoggedIn()) return;
+
+            const randomSuffix = Math.random().toString(36).substring(2, 7).toUpperCase();
+            const code = `MF-${pointsValue}PTS-${randomSuffix}`;
+            lastGeneratedQrCodeStr = code;
+
+            try {
+                await set(ref(rtdb, `myflowxx/qrCodes/${code}`), {
+                    code: code,
+                    points: Number(pointsValue),
+                    active: true,
+                    createdAt: Date.now(),
+                    createdBy: currentUser.email
+                });
+            } catch (err) {
+                console.warn("Aviso al guardar QR en la nube:", err.message);
+            }
+
+            const wrapper = document.getElementById('host-qr-display-wrapper');
+            const renderBox = document.getElementById('host-qr-render-box');
+            const badge = document.getElementById('host-qr-points-badge');
+            const codeText = document.getElementById('host-qr-code-text');
+
+            if (wrapper) {
+                wrapper.classList.remove('hidden');
+                wrapper.classList.add('flex');
+            }
+            if (badge) {
+                badge.textContent = `QR Activo: +${pointsValue} Puntos (${pointsValue === 10 ? 'Viaje' : 'Evento'})`;
+            }
+            if (codeText) {
+                codeText.textContent = code;
+            }
+            if (renderBox) {
+                renderBox.innerHTML = '';
+                if (typeof QRCode !== 'undefined') {
+                    new QRCode(renderBox, {
+                        text: code,
+                        width: 210,
+                        height: 210,
+                        colorDark: "#050507",
+                        colorLight: "#ffffff",
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                } else {
+                    renderBox.innerHTML = `<div class="p-4 text-black font-mono font-bold text-sm">${code}</div>`;
+                }
+            }
+
+            showToast(`QR de +${pointsValue} puntos generado y listo para escanear.`, "fa-solid fa-qrcode text-emerald-400");
+        }
+        window.generateHostPointsQr = generateHostPointsQr;
+
+        function copyGeneratedQrCode() {
+            if (!lastGeneratedQrCodeStr) return;
+            const tempInput = document.createElement('input');
+            tempInput.value = lastGeneratedQrCodeStr;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Código ${lastGeneratedQrCodeStr} copiado.`, "fa-solid fa-copy text-emerald-400");
+        }
+        window.copyGeneratedQrCode = copyGeneratedQrCode;
+
+        async function redeemQrCodeValue(rawScannedText) {
+            if (!currentUser) {
+                showToast("Inicia sesión para escanear códigos QR de puntos.", "fa-solid fa-lock text-brand-red");
+                return;
+            }
+
+            const cleanedCode = (rawScannedText || '').trim().toUpperCase();
+            if (!cleanedCode) return;
+
+            const redeemedList = Array.isArray(currentUser.redeemedQrs) ? currentUser.redeemedQrs : [];
+            if (redeemedList.includes(cleanedCode)) {
+                showToast("Ya has escaneado y canjeado este código QR anteriormente.", "fa-solid fa-circle-exclamation text-amber-400");
+                closeQrScannerModal();
+                return;
+            }
+
+            let pointsToAdd = 0;
+
+            try {
+                const qrSnap = await get(ref(rtdb, `myflowxx/qrCodes/${cleanedCode}`)).catch(() => null);
+                if (qrSnap && qrSnap.exists()) {
+                    const qrData = qrSnap.val();
+                    if (qrData.active) {
+                        pointsToAdd = Number(qrData.points) || 0;
+                    }
+                }
+            } catch (_) {}
+
+            if (!pointsToAdd) {
+                const match = cleanedCode.match(/^MF-(5|10)PTS-[A-Z0-9]{4,8}$/);
+                if (match) {
+                    pointsToAdd = Number(match[1]);
+                }
+            }
+
+            if (pointsToAdd <= 0) {
+                showToast("El código QR escaneado no es válido o ha caducado.", "fa-solid fa-triangle-exclamation text-brand-red");
+                return;
+            }
+
+            const dirIndex = membersDirectory.findIndex(m => m.id === currentUser.id);
+            const targetObj = dirIndex !== -1 ? membersDirectory[dirIndex] : currentUser;
+
+            targetObj.points = Number(((targetObj.points || 0) + pointsToAdd).toFixed(1));
+            if (!Array.isArray(targetObj.redeemedQrs)) targetObj.redeemedQrs = [];
+            targetObj.redeemedQrs.push(cleanedCode);
+
+            addNotificationToMemberHistory(
+                targetObj,
+                `📲 ¡QR escaneado con éxito! Has sumado +${pointsToAdd} pts (Total: ${targetObj.points} pts).`,
+                'rank'
+            );
+
+            currentUser = targetObj;
+            await saveMemberToCloud(targetObj);
+            renderNetworkingWorld();
+            closeQrScannerModal();
+            showToast(`🎉 ¡QR válido! Has sumado +${pointsToAdd} puntos a tu perfil.`, "fa-solid fa-trophy text-emerald-400");
+        }
+
+        function openQrScannerModal() {
+            if (!currentUser) {
+                showToast("Inicia sesión para escanear un QR de puntos.", "fa-solid fa-lock text-brand-lightRed");
+                openAuthModal('login');
+                return;
+            }
+            const modal = document.getElementById('qr-scanner-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const manualInput = document.getElementById('manual-qr-code-input');
+            if (manualInput) manualInput.value = '';
+
+            if (typeof Html5Qrcode !== 'undefined') {
+                try {
+                    html5QrScannerInstance = new Html5Qrcode("qr-reader-container");
+                    html5QrScannerInstance.start(
+                        { facingMode: "environment" },
+                        { fps: 10, qrbox: { width: 210, height: 210 } },
+                        (decodedText) => {
+                            redeemQrCodeValue(decodedText);
+                        },
+                        () => {}
+                    ).catch(() => {
+                        const box = document.getElementById('qr-reader-container');
+                        if (box) {
+                            box.innerHTML = `<div class="p-5 text-xs text-gray-400 text-center space-y-2"><i class="fa-solid fa-camera-slash text-brand-lightRed text-xl"></i><p>No se pudo acceder a la cámara automáticamente. Puedes introducir el código del QR justo debajo.</p></div>`;
+                        }
+                    });
+                } catch (_) {}
+            }
+        }
+        window.openQrScannerModal = openQrScannerModal;
+
+        function closeQrScannerModal() {
+            const modal = document.getElementById('qr-scanner-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            if (html5QrScannerInstance) {
+                html5QrScannerInstance.stop().then(() => {
+                    html5QrScannerInstance.clear();
+                    html5QrScannerInstance = null;
+                }).catch(() => {
+                    html5QrScannerInstance = null;
+                });
+            }
+        }
+        window.closeQrScannerModal = closeQrScannerModal;
+
+        function handleManualQrCodeSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('manual-qr-code-input');
+            if (input && input.value.trim()) {
+                redeemQrCodeValue(input.value.trim());
+            }
+        }
+        window.handleManualQrCodeSubmit = handleManualQrCodeSubmit;
 
         const DEFAULT_HOST_PROFILE = {
             id: "host-diego",
@@ -3057,7 +3441,8 @@
             needResolved: false,
             contacts: { linkedin: "", whatsapp: "34623179849", instagram: "@myflowxx", email: "myflowxx@gmail.com" },
             replies: [],
-            notificationsHistory: []
+            notificationsHistory: [],
+            redeemedQrs: []
         };
 
         let membersDirectory = [DEFAULT_HOST_PROFILE];
@@ -3443,21 +3828,45 @@
         }
 
         const CROWN_BADGE_SVG = `<svg viewBox="0 0 150 85" class="w-4 h-3.5 inline-block mr-1 -mt-0.5 shrink-0" fill="none"><g stroke="#e03e3e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="23" r="5" fill="#e03e3e" stroke="none"/><circle cx="75" cy="10" r="5.5" fill="#e03e3e" stroke="none"/><circle cx="134" cy="23" r="5" fill="#e03e3e" stroke="none"/><path d="M 30 72 L 16 36 L 67 72"/><path d="M 83 72 L 134 36 L 120 72"/><path d="M 16 36 L 75 74 L 134 36"/><path d="M 30 72 L 75 20 L 120 72"/><path d="M 30 72 L 120 72"/></g></svg>`;
+        const GOLD_CROWN_BADGE_SVG = `<svg viewBox="0 0 150 85" class="w-4 h-3.5 inline-block mr-1 -mt-0.5 shrink-0" fill="none"><g stroke="#d4af37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="23" r="5" fill="#d4af37" stroke="none"/><circle cx="75" cy="10" r="5.5" fill="#d4af37" stroke="none"/><circle cx="134" cy="23" r="5" fill="#d4af37" stroke="none"/><path d="M 30 72 L 16 36 L 67 72"/><path d="M 83 72 L 134 36 L 120 72"/><path d="M 16 36 L 75 74 L 134 36"/><path d="M 30 72 L 75 20 L 120 72"/><path d="M 30 72 L 120 72"/></g></svg>`;
         const PENGUIN_BADGE_SVG = `<svg viewBox="395 60 100 138" class="w-3.5 h-4 inline-block mr-1 -mt-0.5 shrink-0" fill="none"><g stroke="#e03e3e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M 423 72 L 401 75 L 420 83"/><path d="M 423 72 C 427 67 435 66 443 69 C 452 72 458 83 458 98 C 458 124 466 160 484 186 L 487 189 C 484 190 472 192 463 189 C 460 188 459 184 457 181 L 452 189 L 428 189 C 425 186 429 180 435 178"/><path d="M 420 83 C 426 91 428 99 426 109 C 420 134 417 159 423 183 L 428 189"/><path d="M 436 98 C 445 110 449 135 440 168 C 438 174 436 180 439 183"/><path d="M 430 116 C 432 135 431 155 427 172"/></g></svg>`;
 
+        let incompleteProfileNotifiedInSession = false;
+
+        function isMemberProfileComplete(m) {
+            if (!m) return false;
+            if ((m.email || '').toLowerCase() === HOST_EMAIL.toLowerCase()) return true;
+
+            const nameOk = Boolean((m.name || '').trim());
+            const sectorStr = (m.sector || '').trim();
+            const sectorOk = Boolean(sectorStr && sectorStr.toLowerCase() !== 'emprendedor');
+            const provideStr = (m.whatIProvide || '').trim();
+            const provideOk = Boolean(provideStr && provideStr.toLowerCase() !== 'por definir');
+            const needStr = (m.whatINeed || '').trim();
+            const needOk = Boolean(needStr && needStr.toLowerCase() !== 'por definir');
+            const c = m.contacts || {};
+            const contactOk = Boolean((c.whatsapp || '').trim() || (c.email || '').trim());
+
+            return nameOk && sectorOk && provideOk && needOk && contactOk;
+        }
+
         function getSortedMembers() {
-            return [...membersDirectory].sort((a, b) => {
-                if (b.points !== a.points) return b.points - a.points;
-                return (a.joinedAt || 0) - (b.joinedAt || 0);
-            }).map((m, idx) => ({
-                ...m,
-                rank: idx + 1
-            }));
+            return [...membersDirectory]
+                .filter(m => isMemberProfileComplete(m))
+                .sort((a, b) => {
+                    if (b.points !== a.points) return b.points - a.points;
+                    return (a.joinedAt || 0) - (b.joinedAt || 0);
+                })
+                .map((m, idx) => ({
+                    ...m,
+                    rank: idx + 1
+                }));
         }
 
         function isCurrentUserInTop15() {
             if (!currentUser) return false;
             if ((currentUser.email || '').toLowerCase() === HOST_EMAIL.toLowerCase()) return true;
+            if (!isMemberProfileComplete(currentUser)) return false;
             const sorted = getSortedMembers();
             const found = sorted.find(m => m.id === currentUser.id);
             return found && found.rank <= 15;
@@ -3470,17 +3879,42 @@
             const authBtn = document.getElementById('nav-auth-btn');
             const userPill = document.getElementById('nav-user-pill');
             const hostBtn = document.getElementById('host-admin-btn');
+            const scanQrBtn = document.getElementById('nav-scan-qr-btn');
+            const incompleteBanner = document.getElementById('incomplete-profile-podium-banner');
 
             if (currentUser) {
-                const freshUser = sorted.find(m => m.id === currentUser.id || (m.email && m.email.toLowerCase() === currentUser.email.toLowerCase())) || currentUser;
-                currentUser = freshUser;
+                const rawFresh = membersDirectory.find(m => m.id === currentUser.id || (m.email && m.email.toLowerCase() === currentUser.email.toLowerCase())) || currentUser;
+                const rankedFresh = sorted.find(m => m.id === rawFresh.id);
+                currentUser = rankedFresh ? { ...rawFresh, rank: rankedFresh.rank } : { ...rawFresh, rank: null };
+
+                const profileComplete = isMemberProfileComplete(currentUser);
+
                 authBtn.classList.add('hidden');
                 userPill.classList.remove('hidden');
                 userPill.classList.add('flex');
 
+                if (scanQrBtn) {
+                    scanQrBtn.classList.remove('hidden');
+                    scanQrBtn.classList.add('flex');
+                }
+
                 document.getElementById('nav-user-avatar').src = currentUser.avatar;
-                document.getElementById('nav-user-name').textContent = `${currentUser.name} (#${currentUser.rank || '-'})`;
+                document.getElementById('nav-user-name').textContent = profileComplete && currentUser.rank
+                    ? `${currentUser.name} (#${currentUser.rank})`
+                    : `${currentUser.name} (Sin perfil)`;
                 document.getElementById('nav-user-points').textContent = `${currentUser.points} pts`;
+
+                if (incompleteBanner) {
+                    if (!profileComplete) {
+                        incompleteBanner.classList.remove('hidden');
+                        if (!incompleteProfileNotifiedInSession) {
+                            incompleteProfileNotifiedInSession = true;
+                            showToast("⚠️ Completa tu perfil rellenando tus datos para salir en el podio.", "fa-solid fa-user-pen text-amber-400");
+                        }
+                    } else {
+                        incompleteBanner.classList.add('hidden');
+                    }
+                }
 
                 updateProfileNotificationBadges();
 
@@ -3498,8 +3932,16 @@
                 userPill.classList.remove('flex');
                 hostBtn.classList.add('hidden');
                 hostBtn.classList.remove('flex');
+                if (scanQrBtn) {
+                    scanQrBtn.classList.add('hidden');
+                    scanQrBtn.classList.remove('flex');
+                }
+                if (incompleteBanner) {
+                    incompleteBanner.classList.add('hidden');
+                }
             }
 
+            // TOP 3 PODIO VIP (COLOR DORADO SUTIL)
             const top3Container = document.getElementById('top-3-podium-grid');
             let top3Html = '';
             for (let pos = 1; pos <= 3; pos++) {
@@ -3507,7 +3949,7 @@
                 if (m) {
                     const summaryText = getDisplayAISummary(m);
                     const hostControlsHtml = (isHost && m.id !== 'host-diego') ? `
-                        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2.5" onclick="event.stopPropagation()">
+                        <div class="pt-3 border-t border-[#d4af37]/20 flex items-center justify-between gap-2.5" onclick="event.stopPropagation()">
                             <button type="button" onclick="hostQuickDropFromPodium('${m.id}', event)" class="flex-1 py-2 px-2.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black text-[11px] font-black transition-all flex items-center justify-center space-x-1" title="Quitar del Podio (0 pts)">
                                 <i class="fa-solid fa-arrow-down"></i>
                                 <span>Bajar Podio</span>
@@ -3520,31 +3962,34 @@
                     ` : '';
 
                     top3Html += `
-                        <div onclick="openMemberModal('${m.id}')" style="animation-delay: ${pos * 60}ms" class="dynamic-card cursor-pointer group rounded-2xl bg-brand-softSurface border ${pos === 1 ? 'border-brand-red/60' : 'border-white/15'} hover:border-brand-red/70 p-6 flex flex-col justify-between space-y-4">
+                        <div onclick="openMemberModal('${m.id}')" style="animation-delay: ${pos * 60}ms" class="dynamic-card cursor-pointer group rounded-2xl vip-gold-card p-6 flex flex-col justify-between space-y-4">
                             <div class="flex items-center justify-between">
-                                <span class="px-3 py-1 rounded-lg bg-brand-red/15 border border-brand-red/30 text-white font-mono text-xs font-black flex items-center">${CROWN_BADGE_SVG}#${pos}</span>
-                                <span class="font-mono text-xs font-black text-brand-lightRed">${m.points} pts</span>
+                                <div class="flex items-center space-x-2">
+                                    <span class="px-3 py-1 rounded-lg vip-gold-badge font-mono text-xs font-black flex items-center">${GOLD_CROWN_BADGE_SVG}#${pos}</span>
+                                    <span class="px-2 py-0.5 rounded bg-[#d4af37]/15 border border-[#d4af37]/30 text-[#e6c667] font-mono text-[10px] font-black uppercase tracking-wider">VIP</span>
+                                </div>
+                                <span class="font-mono text-xs font-black text-[#e6c667]">${m.points} pts</span>
                             </div>
                             <div class="flex items-center space-x-4">
-                                <img src="${m.avatar}" alt="${m.name}" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0">
+                                <img src="${m.avatar}" alt="${m.name}" class="w-14 h-14 rounded-xl object-cover border border-[#d4af37]/40 shrink-0">
                                 <div class="min-w-0 space-y-0.5">
                                     <h3 class="text-base sm:text-lg font-black text-white truncate">${m.name}</h3>
                                     <p class="text-xs text-gray-400 truncate">${m.sector} • ${m.age}a</p>
                                 </div>
                             </div>
                             <p class="text-xs sm:text-sm text-gray-300 line-clamp-3 leading-relaxed">${summaryText}</p>
-                            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400 gap-2">
+                            <div class="pt-3 border-t border-[#d4af37]/20 flex items-center justify-between text-xs text-gray-400 gap-2">
                                 <span class="truncate max-w-[72%]">${m.whatINeed}</span>
-                                <span class="text-brand-lightRed font-bold shrink-0 group-hover:translate-x-0.5 transition-transform">Ver →</span>
+                                <span class="text-[#e6c667] font-bold shrink-0 group-hover:translate-x-0.5 transition-transform">Ver →</span>
                             </div>
                             ${hostControlsHtml}
                         </div>
                     `;
                 } else {
                     top3Html += `
-                        <div style="animation-delay: ${pos * 60}ms" class="dynamic-card rounded-2xl bg-brand-softSurface/50 border border-dashed border-white/10 p-6 flex flex-col items-center justify-center text-center space-y-2 min-h-[180px] select-none">
-                            <span class="px-3 py-1 rounded bg-white/5 text-gray-400 font-mono text-xs font-bold flex items-center">${CROWN_BADGE_SVG}#${pos}</span>
-                            <p class="text-xs text-gray-500 leading-relaxed max-w-[200px]">Se asigna automáticamente por puntos y orden de registro</p>
+                        <div style="animation-delay: ${pos * 60}ms" class="dynamic-card rounded-2xl bg-[#14120e]/70 border border-dashed border-[#d4af37]/25 p-6 flex flex-col items-center justify-center text-center space-y-2 min-h-[180px] select-none">
+                            <span class="px-3 py-1 rounded vip-gold-badge font-mono text-xs font-bold flex items-center">${GOLD_CROWN_BADGE_SVG}#${pos} VIP</span>
+                            <p class="text-xs text-gray-500 leading-relaxed max-w-[200px]">Puesto VIP asignado automáticamente por puntos</p>
                         </div>
                     `;
                 }
@@ -3712,7 +4157,14 @@
 
             activeMemberModalId = m.id;
             document.getElementById('modal-member-avatar').src = m.avatar;
-            document.getElementById('modal-member-rank').textContent = `#${m.rank}`;
+            const rankBadgeEl = document.getElementById('modal-member-rank');
+            if (m.rank <= 3) {
+                rankBadgeEl.textContent = `#${m.rank} VIP`;
+                rankBadgeEl.className = "px-2.5 py-0.5 rounded vip-gold-badge font-mono text-xs font-black";
+            } else {
+                rankBadgeEl.textContent = `#${m.rank}`;
+                rankBadgeEl.className = "px-2.5 py-0.5 rounded bg-brand-red/25 border border-brand-red/40 text-brand-lightRed font-mono text-xs font-black";
+            }
             document.getElementById('modal-member-name').textContent = m.name;
             document.getElementById('modal-member-age').textContent = `${m.age} años`;
             document.getElementById('modal-member-points').textContent = `${m.points} pts`;
@@ -3945,14 +4397,27 @@
                         </div>
                         ${!member.needResolved ? (
                             canSelectWinner ? `
-                                <button type="button" onclick="awardHalfPointToHelper('${member.id}', '${r.id}')" class="px-3.5 py-2 rounded-lg bg-brand-red hover:bg-brand-lightRed text-white font-black text-xs shrink-0 transition-all shadow-md shadow-brand-red/20 flex items-center space-x-1">
-                                    <i class="fa-solid fa-check"></i>
-                                    <span>Dar +0,5 pts</span>
-                                </button>
+                                <div class="flex items-center space-x-2 shrink-0">
+                                    <button type="button" onclick="awardHalfPointToHelper('${member.id}', '${r.id}')" class="px-3.5 py-2 rounded-lg bg-brand-red hover:bg-brand-lightRed text-white font-black text-xs transition-all shadow-md shadow-brand-red/20 flex items-center space-x-1">
+                                        <i class="fa-solid fa-check"></i>
+                                        <span>Dar +0,5 pts</span>
+                                    </button>
+                                    ${isHost ? `
+                                        <button type="button" onclick="hostDeleteHelpReply('${member.id}', '${r.id}')" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-red-600/30 border border-white/10 hover:border-red-500/50 text-gray-400 hover:text-red-300 text-xs transition-all" title="Eliminar mensaje">
+                                            <i class="fa-solid fa-trash-can"></i>
+                                        </button>
+                                    ` : ''}
+                                </div>
                             ` : `
                                 <span class="text-[10px] font-mono text-gray-500 shrink-0">Solo ${member.name} o el Anfitrión eligen ganador</span>
                             `
-                        ) : ''}
+                        ) : (
+                            isHost ? `
+                                <button type="button" onclick="hostDeleteHelpReply('${member.id}', '${r.id}')" class="px-2.5 py-2 rounded-lg bg-white/5 hover:bg-red-600/30 border border-white/10 hover:border-red-500/50 text-gray-400 hover:text-red-300 text-xs transition-all shrink-0" title="Eliminar mensaje">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            ` : ''
+                        )}
                     </div>
                 `;
             }).join('');
@@ -4128,11 +4593,16 @@
                 }
 
                 currentUser = found;
+                incompleteProfileNotifiedInSession = false;
                 closeAuthModal();
                 renderNetworkingWorld();
                 checkAndNotifyHostOverdueQuestions();
                 checkPeriodicPushSignalReminder();
-                showToast(`¡Bienvenido, ${currentUser.name}!`, "fa-solid fa-bolt text-brand-lightRed");
+                if (!isMemberProfileComplete(currentUser)) {
+                    showToast("⚠️ Completa tu perfil rellenando tus datos para salir en el podio.", "fa-solid fa-user-pen text-amber-400");
+                } else {
+                    showToast(`¡Bienvenido, ${currentUser.name}!`, "fa-solid fa-bolt text-brand-lightRed");
+                }
             } catch (err) {
                 showToast("Correo o contraseña incorrectos (mín. 6 caracteres).", "fa-solid fa-circle-exclamation text-brand-red");
             }
@@ -4290,6 +4760,16 @@
             event.preventDefault();
             if (!currentUser) return;
 
+            const whatsappVal = document.getElementById('prof-whatsapp').value.trim();
+            const contactEmailVal = document.getElementById('prof-contact-email').value.trim();
+
+            // Validación obligatoria: mínimo un número de teléfono o correo en contacto
+            if (!whatsappVal && !contactEmailVal) {
+                showToast("Obligatorio: introduce al menos un número de teléfono o un correo de contacto.", "fa-solid fa-circle-exclamation text-brand-red");
+                document.getElementById('prof-whatsapp').focus();
+                return;
+            }
+
             const btn = document.getElementById('save-profile-ai-btn');
             const originalBtnHtml = btn ? btn.innerHTML : '';
             if (btn) {
@@ -4329,9 +4809,9 @@
             targetObj.aiSummary = fullAiSummary;
             targetObj.contacts = {
                 linkedin: document.getElementById('prof-linkedin').value.trim(),
-                whatsapp: document.getElementById('prof-whatsapp').value.trim(),
+                whatsapp: whatsappVal,
                 instagram: document.getElementById('prof-instagram').value.trim(),
-                email: document.getElementById('prof-contact-email').value.trim()
+                email: contactEmailVal
             };
 
             currentUser = targetObj;
@@ -4423,39 +4903,77 @@
 
         function renderHostArbitrationList() {
             const box = document.getElementById('host-arbitration-list');
-            const pending = getOverdueUnresolvedMembers();
+            const membersWithReplies = membersDirectory.filter(m => Array.isArray(m.replies) && m.replies.length > 0);
             updateHostPendingBadge();
 
-            if (pending.length === 0) {
-                box.innerHTML = `<p class="text-xs text-gray-500 p-4 rounded-xl bg-black/40 border border-white/5">No hay respuestas pendientes de validar.</p>`;
+            if (membersWithReplies.length === 0) {
+                box.innerHTML = `<p class="text-xs text-gray-500 p-4 rounded-xl bg-black/40 border border-white/5">No hay mensajes ni respuestas enviadas todavía.</p>`;
                 return;
             }
 
             const threeDaysMs = 3 * 24 * 60 * 60 * 1000;
 
-            box.innerHTML = pending.map(m => {
-                const isOver3Days = (Date.now() - (m.needCreatedAt || Date.now())) >= threeDaysMs;
+            box.innerHTML = membersWithReplies.map(m => {
+                const isOver3Days = !m.needResolved && (Date.now() - (m.needCreatedAt || Date.now())) >= threeDaysMs;
                 return `
                 <div class="p-4 rounded-xl bg-black/50 border ${isOver3Days ? 'border-brand-red' : 'border-white/10'} space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-xs font-bold text-white">${m.name}: <span class="text-gray-300 font-normal">"${m.whatINeed}"</span></p>
-                        <span class="text-[10px] font-mono px-2.5 py-0.5 rounded shrink-0 ${isOver3Days ? 'bg-brand-red text-white font-black' : 'bg-white/10 text-gray-300'}">
-                            ${isOver3Days ? '⚠️ +3 días sin validar' : 'Activa (Puedes elegir ya)'}
+                        <span class="text-[10px] font-mono px-2.5 py-0.5 rounded shrink-0 ${m.needResolved ? 'bg-emerald-500/20 text-emerald-300 font-bold' : (isOver3Days ? 'bg-brand-red text-white font-black' : 'bg-white/10 text-gray-300')}">
+                            ${m.needResolved ? '✓ Resuelta' : (isOver3Days ? '⚠️ +3 días sin validar' : 'Activa (Puedes elegir ya)')}
                         </span>
                     </div>
                     <div class="space-y-2">
                         ${(m.replies || []).map(r => `
-                            <div class="flex items-center justify-between bg-white/5 p-2.5 rounded-lg text-xs gap-2">
-                                <span><strong>${r.authorName}:</strong> ${r.text}</span>
-                                <button type="button" onclick="awardHalfPointToHelper('${m.id}', '${r.id}')" class="px-3.5 py-1.5 rounded bg-brand-red hover:bg-brand-lightRed text-white font-black text-[11px] shrink-0">
-                                    Elegir y dar +0,5 pts
-                                </button>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between bg-white/5 p-2.5 rounded-lg text-xs gap-2">
+                                <div class="leading-relaxed">
+                                    <strong>${r.authorName}:</strong> <span class="text-gray-300">${r.text}</span>
+                                    ${r.isWinner ? `<span class="ml-2 px-2 py-0.5 rounded bg-brand-red text-white font-mono font-black text-[10px] uppercase">★ Ganador +0,5 pts</span>` : ''}
+                                </div>
+                                <div class="flex items-center space-x-2 shrink-0 self-end sm:self-center">
+                                    ${!m.needResolved ? `
+                                        <button type="button" onclick="awardHalfPointToHelper('${m.id}', '${r.id}')" class="px-3.5 py-1.5 rounded bg-brand-red hover:bg-brand-lightRed text-white font-black text-[11px]">
+                                            Elegir y dar +0,5 pts
+                                        </button>
+                                    ` : ''}
+                                    <button type="button" onclick="hostDeleteHelpReply('${m.id}', '${r.id}')" class="px-3 py-1.5 rounded bg-red-600/20 hover:bg-red-600 border border-red-500/40 text-red-300 hover:text-white font-bold text-[11px] transition-all flex items-center space-x-1" title="Eliminar este mensaje">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                        <span>Eliminar</span>
+                                    </button>
+                                </div>
                             </div>
                         `).join('')}
                     </div>
                 </div>
             `}).join('');
         }
+
+        async function hostDeleteHelpReply(memberId, replyId) {
+            if (!window.isCurrentHostLoggedIn()) return;
+            const member = membersDirectory.find(m => m.id === memberId);
+            if (!member || !Array.isArray(member.replies)) return;
+
+            const deletedReply = member.replies.find(r => r.id === replyId);
+            if (!deletedReply) return;
+
+            member.replies = member.replies.filter(r => r.id !== replyId);
+
+            if (deletedReply.isWinner) {
+                member.needResolved = false;
+            }
+
+            await saveMemberToCloud(member);
+
+            if (activeMemberModalId === memberId) {
+                renderMemberHelpReplies(member);
+            }
+            if (document.getElementById('host-dashboard-modal').classList.contains('flex')) {
+                renderHostArbitrationList();
+            }
+            updateHostPendingBadge();
+            showToast(`Mensaje de ${deletedReply.authorName} eliminado correctamente.`, "fa-solid fa-trash-can text-brand-lightRed");
+        }
+        window.hostDeleteHelpReply = hostDeleteHelpReply;
 
         window.requestEnterNetworkingWorld = requestEnterNetworkingWorld;
         window.closeNetworkingGateModal = closeNetworkingGateModal;
