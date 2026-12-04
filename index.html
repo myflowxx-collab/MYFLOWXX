@@ -6,8 +6,8 @@
     <title>Comunidad de Jóvenes Emprendedores en España | Eventos y Networking</title>
 
     <!-- SEO Meta Tags Actualizados -->
-    <meta property="og:title" content="Evento #002 | Comunidad de Jóvenes Emprendedores en España">
-    <meta property="og:description" content="Acceso limitado a 15 personas en Nanu Café Coworking (Madrid). Entrada única 10€ (coworking + café + bocata de jamón serrano). Compra tu plaza aquí.">
+    <meta property="og:title" content="Evento #003 muy pronto | Comunidad de Jóvenes Emprendedores en España">
+    <meta property="og:description" content="Comunidad de jóvenes emprendedores en España. Evento #003 muy pronto. La Networking App abre el 20 de diciembre: con acceso anticipado ya puedes entrar y sumar puntos.">
     <meta property="og:image" content="https://i.ibb.co/ZzSjYnZg/Crear-colaboracion-de-dos-logos-57e58fcb.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://i.ibb.co/ZzSjYnZg/Crear-colaboracion-de-dos-logos-57e58fcb.jpg">
@@ -252,6 +252,10 @@
             animation: slideUpFade 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
             transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
         }
+        /* Tras la animación de entrada, las tarjetas ya no se vuelven a animar al actualizarse (evita parpadeos) */
+        .cards-settled .dynamic-card {
+            animation: none !important;
+        }
         .dynamic-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 14px 32px -10px rgba(224, 62, 62, 0.16);
@@ -350,20 +354,16 @@
                     <span class="font-hand text-brand-red text-base font-bold">①</span>
                     <span>Comunidad</span>
                 </a>
-                <a href="#paso-2" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-1.5 py-1">
+                <a href="#eventos" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-1.5 py-1">
                     <span class="font-hand text-brand-red text-base font-bold">②</span>
-                    <span>Evento #001</span>
-                </a>
-                <a href="#paso-3" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-1.5 py-1">
-                    <span class="font-hand text-brand-red text-base font-bold">③</span>
-                    <span>Evento #002</span>
+                    <span>Eventos</span>
                 </a>
                 <a href="#networking-section" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-1.5 py-1">
                     <span class="font-hand text-brand-red text-base font-bold">★</span>
                     <span>Networking</span>
                 </a>
                 <a href="#paso-4" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-1.5 py-1">
-                    <span class="font-hand text-brand-red text-base font-bold">④</span>
+                    <span class="font-hand text-brand-red text-base font-bold">③</span>
                     <span>Preguntas</span>
                 </a>
             </nav>
@@ -371,7 +371,7 @@
             <!-- Action Buttons -->
             <div class="flex items-center space-x-2.5 sm:space-x-3">
                 <button onclick="requestEnterNetworkingWorld()" class="px-4 py-2.5 rounded-full bg-brand-red hover:bg-brand-lightRed text-white text-xs font-black shadow-lg shadow-brand-red/25 transition-all duration-300 flex items-center space-x-2 hover:scale-105 border border-white/10">
-                    <i class="fa-solid fa-lock text-[10px]"></i>
+                    <i class="fa-solid fa-lock text-[10px] nw-lock-icon"></i>
                     <span>NETWORKING APP</span>
                 </button>
                 <a href="https://instagram.com/myflowxx" target="_blank" rel="noopener noreferrer" class="hidden sm:flex px-4 py-2.5 rounded-full bg-white/5 hover:bg-brand-red text-white text-xs font-bold border border-white/10 hover:border-brand-red transition-all duration-300 items-center space-x-2">
@@ -454,7 +454,7 @@
         </section>
 
         <!-- ==========================================
-             PASO 1: COMUNIDAD CREADORES 16-28 AÑOS (VÍDEO ORIGINAL)
+             PASO 1: COMUNIDAD DE EMPRENDEDORES 16-28 AÑOS (WHATSAPP)
              ========================================== -->
         <section id="paso-1" class="mb-28 relative">
             <div class="flex items-center space-x-4 max-w-2xl mx-auto mb-10">
@@ -463,7 +463,7 @@
                 </div>
                 <div class="flex-1 p-6 sm:p-7 bg-brand-dark/90 sketch-box border-brand-red/40 text-center">
                     <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
-                        Comunidad Creadores
+                        Comunidad de Emprendedores
                     </h2>
                     <p class="font-hand text-xl sm:text-2xl text-brand-lightRed font-bold mt-1.5">
                         entre 16 y 28 años en España
@@ -478,130 +478,55 @@
                 </svg>
             </div>
 
-            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-6">
-                <div class="md:col-span-6 flex justify-center">
-                    <div class="relative w-full max-w-[320px] rounded-3xl bg-brand-dark border-2 border-white/20 hover:border-brand-red p-3.5 shadow-2xl shadow-brand-red/10 transition-all duration-300 group">
-                        <div class="flex items-center justify-between pb-2.5 px-2 border-b border-white/10">
-                            <div class="flex space-x-1.5 items-center">
-                                <span class="w-2.5 h-2.5 rounded-full bg-brand-red/80"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
-                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-                            </div>
-                            <div class="flex items-center space-x-1.5">
-                                <span class="h-2 w-2 rounded-full bg-brand-red animate-pulse"></span>
-                                <span class="font-hand text-xs text-gray-300 font-bold">Comunidad myflowxx</span>
-                            </div>
-                        </div>
-
-                        <div class="relative mt-3 aspect-[9/16] w-full rounded-2xl bg-black overflow-hidden border border-white/10 flex items-center justify-center shadow-inner group/player">
-                            <video id="main-reel-video" 
-                                   src="video.mp4" 
-                                   playsinline 
-                                   preload="metadata"
-                                   class="w-full h-full object-cover cursor-pointer"
-                                   onclick="toggleVideoPlay(1)">
-                                Tu navegador no soporta la reproducción de este vídeo.
-                            </video>
-
-                            <div id="video-play-overlay-1" 
-                                 onclick="toggleVideoPlay(1)" 
-                                 class="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-pointer transition-opacity duration-300 z-10">
-                                <div class="h-20 w-20 rounded-full bg-brand-red/90 border-2 border-white flex items-center justify-center text-white shadow-2xl shadow-brand-red/50 transform group-hover/player:scale-110 transition-transform duration-300">
-                                    <i id="play-icon-1" class="fa-solid fa-play text-2xl ml-1 text-white"></i>
-                                </div>
-                                <p class="font-hand text-xl text-white font-bold mt-4 drop-shadow-md tracking-wide">
-                                    Dale al play (1 min) ▶
-                                </p>
-                            </div>
-
-                            <div class="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-20 flex items-center justify-between opacity-90 hover:opacity-100 transition-opacity">
-                                <button type="button" onclick="toggleVideoPlay(1)" class="text-white hover:text-brand-lightRed p-1.5 text-sm focus:outline-none" aria-label="Play/Pausa">
-                                    <i id="control-play-icon-1" class="fa-solid fa-play"></i>
-                                </button>
-
-                                <div class="flex-1 mx-3 h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer" onclick="seekVideo(event, 1)">
-                                    <div id="video-progress-1" class="h-full bg-brand-red w-0 transition-all duration-150"></div>
-                                </div>
-
-                                <div class="flex items-center space-x-2 text-xs">
-                                    <button type="button" onclick="toggleMute(1)" class="text-white hover:text-brand-lightRed p-1.5 focus:outline-none" aria-label="Silenciar">
-                                        <i id="volume-icon-1" class="fa-solid fa-volume-high"></i>
-                                    </button>
-                                    <button type="button" onclick="toggleFullscreen(1)" class="text-white hover:text-brand-lightRed p-1.5 focus:outline-none" aria-label="Pantalla completa">
-                                        <i class="fa-solid fa-expand"></i>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div id="video-local-hint-1" class="hidden absolute top-3 left-3 right-3 p-2.5 rounded-xl bg-black/85 border border-brand-red/40 text-xs text-gray-300 z-30 text-center">
-                                <span>No se pudo cargar el vídeo. </span>
-                                <label class="text-brand-lightRed underline cursor-pointer font-bold">
-                                    Seleccionar archivo de vídeo
-                                    <input type="file" accept="video/*" onchange="loadLocalVideo(event, 1)" class="hidden">
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="md:col-span-6 flex flex-col items-center md:items-start text-center md:text-left space-y-5">
-                    <div class="flex items-center space-x-3">
-                        <svg class="hidden md:block w-16 h-8 text-brand-red" viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 20 Q45 15 70 20" />
-                            <path d="M56 10 L72 20 L56 30" />
-                        </svg>
-                        <p class="font-hand text-2xl sm:text-3xl text-white font-bold leading-tight">
-                            Únete a la comunidad<br>de WhatsApp gratis
-                        </p>
-                    </div>
-
-                    <div class="pl-4 md:pl-16">
-                        <svg class="w-8 h-12 text-brand-red" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 5 Q18 30 20 50" />
-                            <path d="M10 40 L20 52 L30 40" />
-                        </svg>
-                    </div>
-
-                    <div class="flex items-center justify-center md:justify-start">
-                        <button onclick="goToWhatsAppGroup()" class="group relative px-10 py-4.5 sketch-pill bg-brand-dark hover:bg-emerald-500/10 border-2 border-emerald-500 text-emerald-400 font-extrabold text-lg flex items-center space-x-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/20">
-                            <i class="fab fa-whatsapp text-2xl text-emerald-400"></i>
-                            <span class="tracking-wide">WhatsApp</span>
-                        </button>
-                    </div>
-                </div>
+            <div class="max-w-2xl mx-auto flex flex-col items-center text-center space-y-6 pt-6">
+                <p class="font-hand text-2xl sm:text-3xl text-white font-bold leading-tight">
+                    Únete a la comunidad<br>de WhatsApp gratis
+                </p>
+                <button onclick="goToWhatsAppGroup()" class="group relative px-10 py-4.5 sketch-pill bg-brand-dark hover:bg-emerald-500/10 border-2 border-emerald-500 text-emerald-400 font-extrabold text-lg flex items-center space-x-3 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/20">
+                    <i class="fab fa-whatsapp text-2xl text-emerald-400"></i>
+                    <span class="tracking-wide">WhatsApp</span>
+                </button>
             </div>
         </section>
 
         <!-- ==========================================
-             PASO 2: SECCIÓN EVENTO #001
+             PASO 2: MÓDULO DE EVENTOS (#001, #002, #003) CON PESTAÑAS
              ========================================== -->
-        <section id="paso-2" class="mb-28 relative pt-10 border-t border-white/5">
+        <section id="eventos" class="mb-28 relative pt-10 border-t border-white/5">
             <div class="flex items-center space-x-4 max-w-2xl mx-auto mb-10">
                 <div class="h-12 w-12 sm:h-14 sm:w-14 rounded-full border-2 border-brand-red text-brand-lightRed font-hand text-3xl font-bold flex items-center justify-center shrink-0 bg-brand-black shadow-lg shadow-brand-red/10 animate-wiggle">
                     2
                 </div>
                 <div class="flex-1 p-6 sm:p-7 bg-brand-dark/90 sketch-box border-brand-red/40 text-center">
-                    <div class="inline-flex items-center space-x-2 px-3.5 py-1 mb-2.5 rounded-full bg-brand-red/15 border border-brand-red/30 text-brand-lightRed font-mono text-xs font-bold uppercase tracking-wider">
-                        <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
-                        <span>Evento Realizado</span>
-                    </div>
                     <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white uppercase">
-                        Evento #001
+                        Eventos
                     </h2>
                     <p class="font-hand text-xl sm:text-2xl text-brand-lightRed font-bold mt-1.5">
-                        Así se vivió el primer encuentro de la comunidad
+                        Toca cada evento para verlo
                     </p>
                 </div>
             </div>
 
-            <div class="flex justify-center -my-2">
-                <svg class="w-10 h-16 text-brand-red animate-bounce" viewBox="0 0 50 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M25 5 Q22 40 25 70" />
-                    <path d="M15 58 L25 72 L35 58" />
-                </svg>
+            <div class="max-w-4xl mx-auto grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
+                <button type="button" id="evento-tab-1" onclick="showEventoTab(1)" class="evento-tab p-3 sm:p-4 rounded-2xl border-2 border-white/15 bg-brand-dark text-gray-300 transition-all duration-300 flex flex-col items-center justify-center space-y-1 cursor-pointer">
+                    <span class="font-mono text-[10px] sm:text-xs uppercase tracking-wider opacity-80">Evento</span>
+                    <span class="text-xl sm:text-3xl font-black tracking-tight">#001</span>
+                    <span class="inline-flex items-center space-x-1.5 text-[10px] sm:text-xs font-bold uppercase"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Realizado</span></span>
+                </button>
+                <button type="button" id="evento-tab-2" onclick="showEventoTab(2)" class="evento-tab p-3 sm:p-4 rounded-2xl border-2 border-white/15 bg-brand-dark text-gray-300 transition-all duration-300 flex flex-col items-center justify-center space-y-1 cursor-pointer">
+                    <span class="font-mono text-[10px] sm:text-xs uppercase tracking-wider opacity-80">Evento</span>
+                    <span class="text-xl sm:text-3xl font-black tracking-tight">#002</span>
+                    <span class="inline-flex items-center space-x-1.5 text-[10px] sm:text-xs font-bold uppercase"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Realizado</span></span>
+                </button>
+                <button type="button" id="evento-tab-3" onclick="showEventoTab(3)" class="evento-tab p-3 sm:p-4 rounded-2xl border-2 border-white/15 bg-brand-dark text-gray-300 transition-all duration-300 flex flex-col items-center justify-center space-y-1 cursor-pointer">
+                    <span class="font-mono text-[10px] sm:text-xs uppercase tracking-wider opacity-80">Evento</span>
+                    <span class="text-xl sm:text-3xl font-black tracking-tight">#003</span>
+                    <span class="inline-flex items-center space-x-1.5 text-[10px] sm:text-xs font-bold uppercase"><span class="w-1.5 h-1.5 rounded-full bg-brand-red animate-ping"></span><span>Muy pronto</span></span>
+                </button>
             </div>
 
-            <div class="max-w-4xl mx-auto pt-6 space-y-10">
+            <div id="evento-panel-1" class="evento-panel hidden calm-enter">
+                <div class="max-w-4xl mx-auto space-y-10">
                 <div class="w-full rounded-3xl bg-brand-dark border-2 border-white/20 hover:border-brand-red p-3.5 sm:p-5 shadow-2xl shadow-brand-red/10 transition-all duration-300 group">
                     <div class="flex items-center justify-between pb-3 px-2 border-b border-white/10">
                         <div class="flex space-x-1.5 items-center">
@@ -674,49 +599,101 @@
                     </p>
                 </div>
             </div>
-        </section>
-
-        <!-- ==========================================
-             PASO 3: EVENTO #002 (ACCESO DIRECTO A LANDING DEDICADA DE COMPRA)
-             ========================================== -->
-        <section id="paso-3" class="mb-28 relative pt-10 border-t border-white/5">
-            <div class="flex items-center space-x-4 max-w-2xl mx-auto mb-12">
-                <div class="h-12 w-12 sm:h-14 sm:w-14 rounded-full border-2 border-brand-red text-brand-lightRed font-hand text-3xl font-bold flex items-center justify-center shrink-0 bg-brand-black shadow-lg shadow-brand-red/10 animate-wiggle">
-                    3
-                </div>
-                <div class="flex-1 p-6 sm:p-7 bg-brand-dark/90 sketch-box border-brand-red/40 text-center">
-                    <h2 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white uppercase">
-                        Evento #002
-                    </h2>
-                    <p id="evento-002-header-sub" class="font-hand text-2xl sm:text-3xl text-brand-lightRed font-bold mt-1.5 tracking-wide">
-                        Nanu Café Coworking • Madrid (Máx. 15 personas)
-                    </p>
-                </div>
             </div>
 
-            <div class="max-w-2xl mx-auto text-center space-y-8">
-                <div id="evento-002-initial-card" class="p-9 sm:p-12 rounded-3xl bg-brand-dark/90 border-2 border-dashed border-brand-red/50 relative shadow-2xl shadow-brand-red/10 notebook-card space-y-7">
+            <div id="evento-panel-2" class="evento-panel hidden calm-enter">
+                <div class="max-w-4xl mx-auto">
+                <div class="w-full rounded-3xl bg-brand-dark border-2 border-white/20 hover:border-brand-red p-3.5 sm:p-5 shadow-2xl shadow-brand-red/10 transition-all duration-300 group">
+                    <div class="flex items-center justify-between pb-3 px-2 border-b border-white/10">
+                        <div class="flex space-x-1.5 items-center">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-red/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="h-2 w-2 rounded-full bg-brand-red animate-pulse"></span>
+                            <span class="font-mono text-xs text-brand-lightRed font-bold uppercase tracking-wider">Evento #002</span>
+                        </div>
+                    </div>
+
+                    <div class="relative mt-3.5 aspect-video w-full rounded-2xl bg-black overflow-hidden border border-white/10 flex items-center justify-center shadow-inner group/player">
+                        <video id="evento-002-video"
+                               src="evento02.mp4"
+                               playsinline
+                               preload="metadata"
+                               class="w-full h-full object-contain cursor-pointer"
+                               onclick="toggleVideoPlay(3)">
+                            Tu navegador no soporta la reproducción de este vídeo.
+                        </video>
+
+                        <div id="video-play-overlay-3"
+                             onclick="toggleVideoPlay(3)"
+                             class="absolute inset-0 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-pointer transition-opacity duration-300 z-10">
+                            <div class="h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-brand-red/90 border-2 border-white flex items-center justify-center text-white shadow-2xl shadow-brand-red/50 transform group-hover/player:scale-110 transition-transform duration-300">
+                                <i id="play-icon-3" class="fa-solid fa-play text-xl sm:text-2xl ml-1 text-white"></i>
+                            </div>
+                            <p class="font-hand text-lg sm:text-2xl text-white font-bold mt-4 drop-shadow-md tracking-wide">
+                                Ver Evento #002 ▶
+                            </p>
+                        </div>
+
+                        <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-20 flex items-center justify-between opacity-90 hover:opacity-100 transition-opacity">
+                            <button type="button" onclick="toggleVideoPlay(3)" class="text-white hover:text-brand-lightRed p-1.5 text-sm focus:outline-none" aria-label="Play/Pausa">
+                                <i id="control-play-icon-3" class="fa-solid fa-play"></i>
+                            </button>
+
+                            <div class="flex-1 mx-3 sm:mx-4 h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer" onclick="seekVideo(event, 3)">
+                                <div id="video-progress-3" class="h-full bg-brand-red w-0 transition-all duration-150"></div>
+                            </div>
+
+                            <div class="flex items-center space-x-2 text-xs">
+                                <button type="button" onclick="toggleMute(3)" class="text-white hover:text-brand-lightRed p-1.5 focus:outline-none" aria-label="Silenciar">
+                                    <i id="volume-icon-3" class="fa-solid fa-volume-high"></i>
+                                </button>
+                                <button type="button" onclick="toggleFullscreen(3)" class="text-white hover:text-brand-lightRed p-1.5 focus:outline-none" aria-label="Pantalla completa">
+                                    <i class="fa-solid fa-expand"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="video-local-hint-3" class="hidden absolute top-3 left-3 right-3 p-2.5 rounded-xl bg-black/85 border border-brand-red/40 text-xs text-gray-300 z-30 text-center">
+                            <span>No se pudo cargar el vídeo. </span>
+                            <label class="text-brand-lightRed underline cursor-pointer font-bold">
+                                Seleccionar archivo de vídeo
+                                <input type="file" accept="video/*" onchange="loadLocalVideo(event, 3)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div id="evento-panel-3" class="evento-panel calm-enter">
+                <div class="max-w-2xl mx-auto text-center space-y-8">
+                <div class="p-9 sm:p-12 rounded-3xl bg-brand-dark/90 border-2 border-dashed border-brand-red/50 relative shadow-2xl shadow-brand-red/10 notebook-card space-y-7">
                     <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-red/15 border border-brand-red/30 text-brand-lightRed font-mono text-xs font-bold uppercase tracking-widest">
                         <span class="w-2 h-2 rounded-full bg-brand-red animate-ping"></span>
-                        <span>Acceso limitado a 15 personas</span>
+                        <span>Muy pronto</span>
                     </div>
 
                     <div class="space-y-3">
                         <h3 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
-                            Evento #002
+                            Evento #003
                         </h3>
                         <p class="font-hand text-2xl sm:text-3xl text-brand-lightRed font-bold">
-                            Nanu Café Coworking • Chamartín, Madrid
+                            Los primeros en enterarse estarán en la Networking App
                         </p>
                     </div>
 
                     <div class="pt-1">
-                        <button onclick="openEvento002Landing()" class="px-10 sm:px-12 py-4.5 rounded-full bg-brand-red hover:bg-brand-lightRed text-white font-black text-base shadow-xl shadow-brand-red/25 transition-all duration-300 hover:scale-105 inline-flex items-center space-x-3 cursor-pointer group">
-                            <span>Entrar</span>
+                        <button onclick="requestEnterNetworkingWorld()" class="px-10 sm:px-12 py-4.5 rounded-full bg-brand-red hover:bg-brand-lightRed text-white font-black text-base shadow-xl shadow-brand-red/25 transition-all duration-300 hover:scale-105 inline-flex items-center space-x-3 cursor-pointer group">
+                            <i class="fa-solid fa-lock text-sm nw-lock-icon"></i>
+                            <span>Unirme en la Networking App</span>
                             <i class="fa-solid fa-arrow-right text-base group-hover:translate-x-1 transition-transform"></i>
                         </button>
                     </div>
                 </div>
+            </div>
             </div>
         </section>
 
@@ -727,8 +704,8 @@
             <div class="max-w-2xl mx-auto">
                 <div class="p-9 sm:p-11 rounded-3xl bg-brand-dark border-2 border-brand-red/40 shadow-2xl shadow-brand-red/10 text-center space-y-6 notebook-card">
                     <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-red/15 border border-brand-red/30 text-brand-lightRed font-mono text-xs font-bold uppercase">
-                        <i class="fa-solid fa-lock"></i>
-                        <span>Disponible 27 de septiembre</span>
+                        <i class="fa-solid fa-lock nw-lock-icon"></i>
+                        <span id="networking-availability-pill-text">Disponible 20 de diciembre</span>
                     </div>
 
                     <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight uppercase">
@@ -739,9 +716,18 @@
                         El ranking de emprendedores donde sumas puntos asistiendo a eventos, viajes y ayudando a otros miembros. Entrar en el <strong class="text-white">Top 15 del Podio</strong> te permite contactar por privado con cualquiera y votar los próximos viajes y eventos.
                     </p>
 
+                    <div id="networking-launch-notice" class="max-w-xl mx-auto p-5 rounded-2xl bg-brand-red/10 border border-brand-red/40 text-left space-y-1.5">
+                        <p class="text-sm sm:text-base font-black text-white">
+                            📣 La Networking App sale el 20 de diciembre
+                        </p>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            Si tienes <strong class="text-white">acceso anticipado</strong>, ya puedes entrar con tu código y empezar a ganar puntos para estar lo más arriba del ranking cuando abra para todos.
+                        </p>
+                    </div>
+
                     <div class="pt-2">
                         <button onclick="requestEnterNetworkingWorld()" class="px-9 py-4.5 rounded-full bg-brand-red hover:bg-brand-lightRed text-white font-black text-sm sm:text-base shadow-xl shadow-brand-red/25 transition-all duration-300 hover:scale-105 inline-flex items-center space-x-2.5">
-                            <i class="fa-solid fa-lock text-xs"></i>
+                            <i class="fa-solid fa-lock text-xs nw-lock-icon"></i>
                             <span>Entrar a la Networking App</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </button>
@@ -756,7 +742,7 @@
         <section id="paso-4" class="mb-24 relative pt-10 border-t border-white/5">
             <div class="flex items-center space-x-4 max-w-2xl mx-auto mb-12">
                 <div class="h-12 w-12 sm:h-14 sm:w-14 rounded-full border-2 border-brand-red text-brand-lightRed font-hand text-3xl font-bold flex items-center justify-center shrink-0 bg-brand-black shadow-lg shadow-brand-red/10 animate-wiggle">
-                    4
+                    3
                 </div>
                 <div class="flex-1 p-6 sm:p-7 bg-brand-dark/90 sketch-box border-brand-red/40 text-center">
                     <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white uppercase">
@@ -856,175 +842,6 @@
         </section>
 
     </main>
-
-    <!-- ============================================================================
-         TRANSICIÓN DE TICKET: "002 DESBLOQUEADO"
-         ============================================================================ -->
-    <div id="ticket-002-transition-overlay" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/95 backdrop-blur-xl px-4 pointer-events-none">
-        <div class="ticket-unlock-anim relative w-full max-w-sm rounded-3xl bg-brand-dark border-2 border-dashed border-brand-red p-8 text-center shadow-2xl shadow-brand-red/25 notebook-card space-y-4">
-            <div class="w-6 h-6 rounded-full bg-black border-r-2 border-brand-red absolute -left-3.5 top-1/2 -translate-y-1/2"></div>
-            <div class="w-6 h-6 rounded-full bg-black border-l-2 border-brand-red absolute -right-3.5 top-1/2 -translate-y-1/2"></div>
-
-            <div class="w-14 h-14 rounded-2xl bg-brand-red/15 border border-brand-red/40 text-brand-lightRed flex items-center justify-center mx-auto text-2xl">
-                <i class="fa-solid fa-ticket"></i>
-            </div>
-
-            <div class="space-y-1">
-                <span class="block text-[11px] font-mono uppercase tracking-[0.25em] text-gray-400">Acceso Confirmado</span>
-                <h3 class="text-3xl sm:text-4xl font-black text-white uppercase tracking-tight">
-                    002 <span class="text-brand-lightRed">DESBLOQUEADO</span>
-                </h3>
-            </div>
-
-            <div class="pt-3 border-t border-dashed border-white/15 flex items-center justify-between text-[11px] font-mono text-gray-400">
-                <span>MYFLOWXX PASS</span>
-                <span class="text-emerald-400 font-bold">MÁX. 15 PLAZAS</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- ============================================================================
-         LANDING PAGE DEDICADA: EVENTO #002
-         ============================================================================ -->
-    <div id="evento-002-landing-page" class="fixed inset-0 z-[75] hidden flex-col bg-brand-black notebook-grid text-white overflow-y-auto overflow-x-hidden selection:bg-brand-red">
-        <div class="sticky top-0 z-40 bg-brand-black/95 backdrop-blur-xl border-b border-white/10 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
-            <button type="button" onclick="closeEvento002Landing()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-gray-300 hover:text-white flex items-center space-x-2 transition-all cursor-pointer">
-                <i class="fa-solid fa-arrow-left text-brand-lightRed"></i>
-                <span>Volver</span>
-            </button>
-
-            <span class="font-mono text-xs uppercase tracking-widest text-gray-300 font-bold">
-                EVENTO <span class="text-brand-lightRed">#002</span>
-            </span>
-
-            <a href="#comprar-entrada-002" class="px-4 py-2 rounded-xl bg-brand-red hover:bg-brand-lightRed text-white text-xs font-black uppercase tracking-wider transition-all">
-                Comprar 10€
-            </a>
-        </div>
-
-        <div class="max-w-2xl w-full mx-auto px-4 sm:px-8 py-12 sm:py-16 space-y-12">
-            <div class="text-center space-y-5">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-brand-lightRed font-mono text-xs uppercase tracking-widest">
-                    Acceso limitado • 15 personas en total
-                </span>
-
-                <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight uppercase">
-                    EVENTO #002
-                </h1>
-
-                <div class="max-w-md mx-auto pt-1">
-                    <a href="https://ibb.co/chwBCGm8" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-2xl border border-white/10 shadow-xl">
-                        <img src="https://i.ibb.co/ZzSjYnZg/Crear-colaboracion-de-dos-logos-57e58fcb.jpg" alt="Crear-colaboracion-de-dos-logos-57e58fcb" border="0" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x340/13131d/ffffff?text=EVENTO+%23002'">
-                    </a>
-                </div>
-
-                <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-xl mx-auto">
-                    Mantenemos nuestro lema: <strong class="text-white">grupos pequeños de máximo 15 personas</strong> para conservar esa calidad en las relaciones, esa personalización y que seas tú, no un número.
-                </p>
-            </div>
-
-            <div class="space-y-4 text-left">
-                <span class="block text-xs font-mono uppercase tracking-widest text-gray-400">Qué haremos en el encuentro</span>
-
-                <div class="divide-y divide-white/10 rounded-2xl bg-brand-dark/80 border border-white/10">
-                    <div class="p-5 sm:p-6 flex items-start space-x-4">
-                        <span class="font-mono text-xs font-bold text-brand-lightRed pt-1">01</span>
-                        <div class="space-y-1">
-                            <h3 class="text-base font-bold text-white">3 charlas de valor</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                                Cada charla está pensada para que salgas con un aprendizaje claro y práctico.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="p-5 sm:p-6 flex items-start space-x-4">
-                        <span class="font-mono text-xs font-bold text-brand-lightRed pt-1">02</span>
-                        <div class="space-y-1">
-                            <h3 class="text-base font-bold text-white">Coworking en vivo y feedback</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                                Llevaremos ordenadores, veremos ideas, nuevas oportunidades, nos pasaremos contactos, daremos feedback de tu proyecto y le daremos vueltas. Ven con todas tus dudas para preguntar.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="p-5 sm:p-6 flex items-start space-x-4">
-                        <span class="font-mono text-xs font-bold text-brand-lightRed pt-1">03</span>
-                        <div class="space-y-1">
-                            <h3 class="text-base font-bold text-white">Presentación de la nueva app de myflow</h3>
-                            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                                Os presentaré la nueva app de myflow para que entendáis qué ventajas os puede dar, y por supuesto, por ser de los primeros tendréis una ventaja :)
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="comprar-entrada-002" class="p-6 sm:p-8 rounded-2xl bg-brand-dark/90 border border-white/15 text-left space-y-6">
-                <div class="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
-                    <div class="space-y-1">
-                        <span class="text-xs font-mono uppercase tracking-wider text-brand-lightRed">Entrada Única</span>
-                        <h3 class="text-xl sm:text-2xl font-black text-white">Compra tu plaza aquí</h3>
-                        <p class="text-xs sm:text-sm text-gray-400">Acceso al coworking + café + bocata de jamón serrano</p>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <span class="text-3xl sm:text-4xl font-black text-white">10€</span>
-                    </div>
-                </div>
-
-                <p class="text-xs text-gray-400 leading-relaxed border-l-2 border-brand-red/60 pl-3.5">
-                    Este evento <strong class="text-gray-200">no tiene beneficio ninguno</strong>; el importe es únicamente para cubrir los gastos totales de hacer el evento.
-                </p>
-
-                <div id="evento-002-tickets-form-box" class="space-y-4">
-                    <form onsubmit="handleBuyEvento002Ticket(event)" class="space-y-4">
-                        <input type="hidden" name="ticket_option" value="10€ - Acceso coworking + café + bocata de jamón serrano">
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <div>
-                                <label class="block text-xs font-medium text-gray-400 mb-1.5">Nombre y apellidos *</label>
-                                <input type="text" id="ticket-buyer-name" required placeholder="Ej: Alex García" class="w-full bg-black/60 border border-white/15 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-gray-400 mb-1.5">Teléfono (Bizum) *</label>
-                                <input type="tel" id="ticket-buyer-phone" required placeholder="Ej: 600 000 000" class="w-full bg-black/60 border border-white/15 focus:border-brand-red rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between text-xs text-gray-400 pt-1">
-                            <span>Bizum directo: <strong class="text-white font-mono">623 179 849</strong></span>
-                            <button type="button" onclick="copyBizumPhone()" class="text-brand-lightRed hover:underline font-mono cursor-pointer">
-                                Copiar número
-                            </button>
-                        </div>
-
-                        <button type="submit" class="w-full py-4 rounded-xl bg-brand-red hover:bg-brand-lightRed text-white font-black text-sm uppercase tracking-wider transition-all cursor-pointer">
-                            Compra tu plaza aquí • 10€
-                        </button>
-                    </form>
-                </div>
-
-                <div id="evento-002-soldout-box" class="hidden p-8 rounded-xl bg-black/50 text-white text-center space-y-2 border border-white/10">
-                    <span class="text-xs font-mono text-brand-lightRed uppercase">15 / 15 Plazas Completas</span>
-                    <h4 class="text-3xl font-black uppercase tracking-tight">SOLD OUT</h4>
-                    <p class="font-hand text-2xl text-brand-lightRed font-bold">
-                        nos vemos en el #003 collab
-                    </p>
-                </div>
-            </div>
-
-            <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
-                <div class="space-y-1">
-                    <span class="block text-[11px] font-mono uppercase tracking-wider text-gray-500">Ubicación y Horario</span>
-                    <p class="text-sm font-bold text-white">Nanu café coworking • <span class="text-brand-lightRed">De 18:30 a 20:30</span></p>
-                    <p class="text-xs text-gray-400">Calle de Suero de Quiñones 13 (Chamartín, 28002)</p>
-                </div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Calle+de+Suero+de+Qui%C3%B1ones+13+28002+Madrid" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-gray-200 hover:text-white transition-all inline-flex items-center space-x-2 w-fit shrink-0">
-                    <i class="fa-solid fa-location-dot text-brand-lightRed"></i>
-                    <span>Abrir en Maps</span>
-                </a>
-            </div>
-        </div>
-    </div>
 
     <!-- FOOTER WITH SIGNATURE, PHOTO LOGO & SEO TEXT -->
     <footer class="border-t border-white/5 bg-brand-black py-14 px-6 text-center relative z-10 pl-10 md:pl-20">
@@ -2108,7 +1925,7 @@
     </div>
 
     <!-- ============================================================================
-         MODAL: BLOQUEO DE ACCESO ANTICIPADO NETWORKING APP ("Disponible 27 de septiembre")
+         MODAL: BLOQUEO DE ACCESO ANTICIPADO NETWORKING APP ("Disponible 20 de diciembre")
          ============================================================================ -->
     <div id="networking-gate-modal" class="fixed inset-0 z-[95] hidden items-center justify-center px-4 py-6 bg-black/95 backdrop-blur-md">
         <div class="relative w-full max-w-md rounded-3xl bg-brand-dark border-2 border-brand-softRedBorder p-7 sm:p-9 text-center space-y-6 shadow-2xl notebook-card calm-enter">
@@ -2128,10 +1945,10 @@
                     <span>Próximo Lanzamiento</span>
                 </div>
                 <h4 class="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
-                    Disponible 27 de septiembre
+                    Disponible 20 de diciembre
                 </h4>
                 <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">
-                    El ranking oficial y la plataforma B2B se abrirán el <strong class="text-white">27 de septiembre</strong>. Introduce el código de acceso para desbloquearla:
+                    La Networking App se abre para todos el <strong class="text-white">20 de diciembre</strong>. Si tienes acceso anticipado, introduce tu código y empieza ya a ganar puntos para estar lo más arriba del ranking:
                 </p>
             </div>
 
@@ -2152,7 +1969,7 @@
             <div class="p-6 border-b border-white/10 flex items-center justify-between gap-3">
                 <div>
                     <h3 class="text-base sm:text-lg font-black text-white uppercase">Panel del Anfitrión</h3>
-                    <p class="text-xs text-gray-400 mt-0.5">myflowxx@gmail.com • QR de puntos, gestión de podio, dudas (+0,5 pts) y aforo</p>
+                    <p class="text-xs text-gray-400 mt-0.5">myflowxx@gmail.com • QR de puntos, gestión de podio, votaciones y dudas (+0,5 pts)</p>
                 </div>
                 <button onclick="closeHostDashboardModal()" class="text-gray-400 hover:text-white p-2 rounded-lg bg-white/5 shrink-0">
                     <i class="fa-solid fa-xmark"></i>
@@ -2213,6 +2030,47 @@
                     <i class="fa-solid fa-sliders text-2xl text-brand-lightRed shrink-0"></i>
                 </div>
 
+                <!-- INTERRUPTOR: ABRIR / BLOQUEAR NETWORKING APP PARA TODOS (SOLO ANFITRIÓN) -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-black/50 border border-emerald-500/35 space-y-4">
+                    <div class="space-y-1">
+                        <span class="inline-flex items-center space-x-1.5 text-xs font-mono uppercase font-black text-emerald-400">
+                            <i class="fa-solid fa-key"></i>
+                            <span>Acceso a la Networking App</span>
+                        </span>
+                        <p id="host-networking-access-status" class="text-xs text-gray-300 leading-relaxed">
+                            Ahora mismo: <strong class="text-white">bloqueada</strong>. Solo se entra con código.
+                        </p>
+                    </div>
+                    <button type="button" id="host-networking-toggle-btn" onclick="hostToggleNetworkingOpen()" class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center space-x-2 shadow-lg shadow-emerald-500/20 transition-all">
+                        <i class="fa-solid fa-lock-open"></i>
+                        <span>Desbloquear para todos</span>
+                    </button>
+                </div>
+
+                <!-- EDITOR DE VOTACIONES (SOLO ANFITRIÓN) -->
+                <div class="p-5 sm:p-6 rounded-2xl bg-black/50 border border-brand-red/40 space-y-4">
+                    <div class="space-y-1">
+                        <span class="inline-flex items-center space-x-1.5 text-xs font-mono uppercase font-black text-brand-lightRed">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                            <span>Editar Votaciones</span>
+                        </span>
+                        <p class="text-xs text-gray-300 leading-relaxed">
+                            Cambia el nombre, el tipo y los puntos de cada votación, bórralas o añade nuevas. Los votos que ya tengan se mantienen. Pulsa <strong class="text-white">Guardar</strong> para que se actualice en todos los móviles.
+                        </p>
+                    </div>
+                    <div id="host-polls-editor" class="space-y-3"></div>
+                    <div class="flex flex-col sm:flex-row gap-2.5">
+                        <button type="button" onclick="hostAddPollRow()" class="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Añadir votación</span>
+                        </button>
+                        <button type="button" onclick="hostSavePolls()" class="flex-1 py-3 px-4 rounded-xl bg-brand-red hover:bg-brand-lightRed text-white font-black text-xs uppercase tracking-wide flex items-center justify-center space-x-2 shadow-lg shadow-brand-red/25 transition-all">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>Guardar votaciones</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <h4 class="text-xs font-mono uppercase text-gray-300 font-bold">
@@ -2226,22 +2084,6 @@
                     <div id="host-arbitration-list" class="space-y-3"></div>
                 </div>
 
-                <!-- Control de Aforo Global Evento #002 (15 entradas máx) -->
-                <div class="p-5 rounded-2xl bg-black/50 border border-white/10 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h4 class="text-xs font-mono uppercase text-white font-bold">Control Global Entradas Evento #002</h4>
-                            <p class="text-[11px] text-gray-400 mt-0.5">Al llegar a 15 se activa SOLD OUT en todos los móviles</p>
-                        </div>
-                        <span id="host-tickets-counter" class="px-3 py-1 rounded-lg bg-brand-red/25 border border-brand-red/40 text-brand-lightRed font-mono font-black text-xs">0 / 15</span>
-                    </div>
-                    <div class="flex flex-wrap gap-2.5">
-                        <button type="button" onclick="hostAdjustTickets(-1)" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">-1 Entrada</button>
-                        <button type="button" onclick="hostAdjustTickets(1)" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">+1 Entrada</button>
-                        <button type="button" onclick="hostForceSoldOut()" class="px-3.5 py-2 rounded-lg bg-brand-red text-white text-xs font-black">Forzar SOLD OUT (15)</button>
-                        <button type="button" onclick="hostResetTickets()" class="px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/15 text-gray-400 hover:text-white text-xs">Reiniciar a 0</button>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
@@ -2598,10 +2440,19 @@
                 progress: document.getElementById('video-progress-2'),
                 volumeIcon: document.getElementById('volume-icon-2'),
                 hint: document.getElementById('video-local-hint-2')
+            },
+            3: {
+                el: document.getElementById('evento-002-video'),
+                overlay: document.getElementById('video-play-overlay-3'),
+                playIcon: document.getElementById('play-icon-3'),
+                controlPlayIcon: document.getElementById('control-play-icon-3'),
+                progress: document.getElementById('video-progress-3'),
+                volumeIcon: document.getElementById('volume-icon-3'),
+                hint: document.getElementById('video-local-hint-3')
             }
         };
 
-        [1, 2].forEach(id => {
+        [1, 2, 3].forEach(id => {
             const v = videos[id];
             if (!v.el) return;
 
@@ -2627,14 +2478,16 @@
             const v = videos[id];
             if (!v || !v.el) return;
 
-            const otherId = id === 1 ? 2 : 1;
-            const otherV = videos[otherId];
-            if (otherV && otherV.el && !otherV.el.paused) {
-                otherV.el.pause();
-                if (otherV.overlay) otherV.overlay.classList.remove('opacity-0', 'pointer-events-none');
-                if (otherV.playIcon) otherV.playIcon.className = "fa-solid fa-play text-2xl ml-1 text-white";
-                if (otherV.controlPlayIcon) otherV.controlPlayIcon.className = "fa-solid fa-play";
-            }
+            Object.keys(videos).forEach(otherId => {
+                if (Number(otherId) === Number(id)) return;
+                const otherV = videos[otherId];
+                if (otherV && otherV.el && !otherV.el.paused) {
+                    otherV.el.pause();
+                    if (otherV.overlay) otherV.overlay.classList.remove('opacity-0', 'pointer-events-none');
+                    if (otherV.playIcon) otherV.playIcon.className = "fa-solid fa-play text-2xl ml-1 text-white";
+                    if (otherV.controlPlayIcon) otherV.controlPlayIcon.className = "fa-solid fa-play";
+                }
+            });
 
             if (v.el.paused) {
                 v.el.play().then(() => {
@@ -2688,6 +2541,38 @@
                 });
             }
         }
+
+        // Módulo de eventos: muestra una pestaña y pausa cualquier vídeo que estuviera sonando
+        function showEventoTab(n) {
+            [1, 2, 3].forEach(i => {
+                const panel = document.getElementById('evento-panel-' + i);
+                const tabBtn = document.getElementById('evento-tab-' + i);
+                const active = i === Number(n);
+                if (panel) panel.classList.toggle('hidden', !active);
+                if (tabBtn) {
+                    tabBtn.classList.toggle('bg-brand-red', active);
+                    tabBtn.classList.toggle('border-brand-red', active);
+                    tabBtn.classList.toggle('text-white', active);
+                    tabBtn.classList.toggle('shadow-xl', active);
+                    tabBtn.classList.toggle('shadow-brand-red/25', active);
+                    tabBtn.classList.toggle('bg-brand-dark', !active);
+                    tabBtn.classList.toggle('border-white/15', !active);
+                    tabBtn.classList.toggle('text-gray-300', !active);
+                    tabBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                }
+            });
+            Object.keys(videos).forEach(id => {
+                const v = videos[id];
+                if (v && v.el && !v.el.paused) {
+                    v.el.pause();
+                    if (v.overlay) v.overlay.classList.remove('opacity-0', 'pointer-events-none');
+                    if (v.playIcon) v.playIcon.className = "fa-solid fa-play text-2xl ml-1 text-white";
+                    if (v.controlPlayIcon) v.controlPlayIcon.className = "fa-solid fa-play";
+                }
+            });
+        }
+        window.showEventoTab = showEventoTab;
+        showEventoTab(3);
 
         function goToWhatsAppGroup() {
             openRegistrationModal();
@@ -3231,6 +3116,28 @@
         let lastGeneratedQrCodeStr = "";
         let html5QrScannerInstance = null;
 
+        // Solo reescribe un bloque si su contenido ha cambiado (evita parpadeos cuando hay mucha gente conectada)
+        function setHtmlIfChanged(el, html) {
+            if (!el) return;
+            if (el.__mfLastHtml === html) return;
+            el.__mfLastHtml = html;
+            el.innerHTML = html;
+        }
+
+        // Agrupa muchas actualizaciones seguidas de la nube en un solo repintado
+        let pendingWorldRenderTimer = null;
+        function scheduleWorldRender() {
+            if (pendingWorldRenderTimer) return;
+            pendingWorldRenderTimer = setTimeout(() => {
+                pendingWorldRenderTimer = null;
+                renderNetworkingWorld();
+                if (activeMemberModalId) {
+                    const activeM = getSortedMembers().find(m => m.id === activeMemberModalId);
+                    if (activeM) renderMemberHelpReplies(activeM);
+                }
+            }, 300);
+        }
+
         window.isCurrentHostLoggedIn = function() {
             return Boolean(currentUser && (currentUser.email || '').toLowerCase() === HOST_EMAIL.toLowerCase());
         };
@@ -3633,6 +3540,7 @@
             if (!memberObj || !memberObj.id) return;
             const cleanCopy = JSON.parse(JSON.stringify(memberObj));
             delete cleanCopy.password;
+            delete cleanCopy.rank;
             try {
                 await set(ref(rtdb, `myflowxx/members/${cleanCopy.id}`), cleanCopy);
             } catch (err) {
@@ -3683,7 +3591,9 @@
                             `⚠️ ¡Atención! Has bajado del puesto #${prevRank} al puesto #${m.rank}. Suma puntos ayudando a compañeros o asistiendo a eventos.`,
                             'rank'
                         );
-                        saveMemberToCloud(m);
+                        update(ref(rtdb, `myflowxx/members/${m.id}`), {
+                            notificationsHistory: JSON.parse(JSON.stringify(m.notificationsHistory || []))
+                        }).catch(err => console.warn("Aviso al guardar notificación de puesto:", err.message));
                     }
                 }
                 previousRanksMap[m.id] = m.rank;
@@ -3694,11 +3604,7 @@
                 if (updatedMe) currentUser = updatedMe;
             }
 
-            renderNetworkingWorld();
-            if (activeMemberModalId) {
-                const activeM = getSortedMembers().find(m => m.id === activeMemberModalId);
-                if (activeM) renderMemberHelpReplies(activeM);
-            }
+            scheduleWorldRender();
         }, (err) => {
             console.warn("Lectura tiempo real miembros:", err.message);
         });
@@ -3743,8 +3649,60 @@
             }
         });
 
+        // ==========================================
+        // APERTURA GLOBAL DE LA NETWORKING APP (la controla el anfitrión)
+        // ==========================================
+        let networkingOpenForAll = false;
+
+        function applyNetworkingOpenUI() {
+            document.querySelectorAll('.nw-lock-icon').forEach(el => el.classList.toggle('hidden', networkingOpenForAll));
+            const pill = document.getElementById('networking-availability-pill-text');
+            if (pill) pill.textContent = networkingOpenForAll ? '¡Ya disponible para todos!' : 'Disponible 20 de diciembre';
+            const notice = document.getElementById('networking-launch-notice');
+            if (notice) notice.classList.toggle('hidden', networkingOpenForAll);
+
+            const status = document.getElementById('host-networking-access-status');
+            const btn = document.getElementById('host-networking-toggle-btn');
+            if (status) {
+                status.innerHTML = networkingOpenForAll
+                    ? 'Ahora mismo: <strong class="text-emerald-400">abierta para todos</strong>. Cualquiera entra sin código.'
+                    : 'Ahora mismo: <strong class="text-white">bloqueada</strong>. Solo se entra con código.';
+            }
+            if (btn) {
+                btn.className = networkingOpenForAll
+                    ? "w-full py-3.5 px-4 rounded-xl bg-white/10 hover:bg-brand-red border border-brand-red/50 text-white font-black text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center space-x-2 transition-all"
+                    : "w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs sm:text-sm uppercase tracking-wide flex items-center justify-center space-x-2 shadow-lg shadow-emerald-500/20 transition-all";
+                btn.innerHTML = networkingOpenForAll
+                    ? '<i class="fa-solid fa-lock"></i><span>Volver a bloquear (con código)</span>'
+                    : '<i class="fa-solid fa-lock-open"></i><span>Desbloquear para todos</span>';
+            }
+        }
+
+        onValue(ref(rtdb, 'myflowxx/settings/networkingOpen'), (snapshot) => {
+            networkingOpenForAll = snapshot.val() === true;
+            applyNetworkingOpenUI();
+        }, (err) => {
+            console.warn("Lectura estado apertura Networking App:", err.message);
+        });
+
+        async function hostToggleNetworkingOpen() {
+            if (!window.isCurrentHostLoggedIn()) return;
+            const next = !networkingOpenForAll;
+            try {
+                await set(ref(rtdb, 'myflowxx/settings/networkingOpen'), next);
+                showToast(next
+                    ? "🔓 Networking App abierta para todos. Ya no hace falta código."
+                    : "🔒 Networking App bloqueada otra vez. Solo se entra con código.",
+                    next ? "fa-solid fa-lock-open text-emerald-400" : "fa-solid fa-lock text-brand-lightRed");
+            } catch (err) {
+                console.warn("Error cambiando apertura Networking App:", err.message);
+                showToast("No se pudo cambiar el acceso. Revisa la conexión o los permisos de Firebase.", "fa-solid fa-triangle-exclamation text-brand-red");
+            }
+        }
+        window.hostToggleNetworkingOpen = hostToggleNetworkingOpen;
+
         function requestEnterNetworkingWorld() {
-            if (networkingWorldUnlockedInSession || window.isCurrentHostLoggedIn()) {
+            if (networkingOpenForAll || networkingWorldUnlockedInSession || window.isCurrentHostLoggedIn()) {
                 networkingWorldUnlockedInSession = true;
                 enterNetworkingWorld();
                 return;
@@ -3775,7 +3733,7 @@
                 closeNetworkingGateModal();
                 enterNetworkingWorld();
             } else {
-                showToast("Disponible el 27 de septiembre. Código no válido.", "fa-solid fa-lock text-brand-red");
+                showToast("Disponible el 20 de diciembre. Código no válido.", "fa-solid fa-lock text-brand-red");
             }
         }
 
@@ -3806,12 +3764,14 @@
 
             setTimeout(() => {
                 if (statusText) statusText.textContent = "Sincronizando puntos y perfiles...";
+                world.classList.remove('cards-settled');
                 world.classList.remove('hidden');
                 world.classList.add('flex');
                 document.body.style.overflow = 'hidden';
                 lastActivityTimestamp = Date.now();
                 renderNetworkingWorld();
                 checkPeriodicPushSignalReminder();
+                setTimeout(() => world.classList.add('cards-settled'), 1200);
             }, 1750);
 
             setTimeout(() => {
@@ -3898,7 +3858,8 @@
                     scanQrBtn.classList.add('flex');
                 }
 
-                document.getElementById('nav-user-avatar').src = currentUser.avatar;
+                const navAvatarEl = document.getElementById('nav-user-avatar');
+                if (navAvatarEl && navAvatarEl.getAttribute('src') !== currentUser.avatar) navAvatarEl.src = currentUser.avatar;
                 document.getElementById('nav-user-name').textContent = profileComplete && currentUser.rank
                     ? `${currentUser.name} (#${currentUser.rank})`
                     : `${currentUser.name} (Sin perfil)`;
@@ -3994,7 +3955,7 @@
                     `;
                 }
             }
-            top3Container.innerHTML = top3Html;
+            setHtmlIfChanged(top3Container, top3Html);
 
             const podiumGrid = document.getElementById('podium-4-to-15-grid');
             let podium4to15Html = '';
@@ -4027,18 +3988,18 @@
                     `;
                 }
             }
-            podiumGrid.innerHTML = podium4to15Html;
+            setHtmlIfChanged(podiumGrid, podium4to15Html);
 
             const outsideGrid = document.getElementById('outside-podium-grid');
             const outsideMembers = sorted.slice(15);
             if (outsideMembers.length === 0) {
-                outsideGrid.innerHTML = `
+                setHtmlIfChanged(outsideGrid, `
                     <div class="sm:col-span-2 lg:col-span-3 p-5 rounded-2xl bg-brand-softSurface/40 border border-dashed border-white/10 text-center text-xs sm:text-sm text-gray-400 leading-relaxed">
                         Aquí aparecen automáticamente los Flowreros (del puesto #16 en adelante, sin conexión privada ni derecho al voto).
                     </div>
-                `;
+                `);
             } else {
-                outsideGrid.innerHTML = outsideMembers.map(m => `
+                setHtmlIfChanged(outsideGrid, outsideMembers.map(m => `
                     <div onclick="openMemberModal('${m.id}')" class="dynamic-card cursor-pointer p-4 rounded-2xl bg-brand-softSurface/60 border border-dashed border-white/10 hover:border-white/25 flex items-center justify-between gap-2">
                         <div class="flex items-center space-x-3 min-w-0">
                             <span class="text-xs font-mono text-gray-400 font-bold flex items-center shrink-0">${PENGUIN_BADGE_SVG}#${m.rank}</span>
@@ -4050,7 +4011,7 @@
                         </div>
                         <span class="text-xs font-mono text-gray-400 shrink-0">${m.points} pts</span>
                     </div>
-                `).join('');
+                `).join(''));
             }
 
             renderPollsSection();
@@ -4066,7 +4027,7 @@
                 : null;
 
             const container = document.getElementById('polls-container');
-            container.innerHTML = communityPolls.map(p => {
+            setHtmlIfChanged(container, communityPolls.map(p => {
                 const votedBy = Array.isArray(p.votedBy) ? p.votedBy : [];
                 const hasVotedThis = Boolean(currentUser && votedBy.includes(currentUser.id));
                 const hasVotedAnother = Boolean(currentVotedPoll && currentVotedPoll.id !== p.id);
@@ -4095,7 +4056,7 @@
                         </div>
                     </div>
                 `;
-            }).join('');
+            }).join(''));
         }
 
         async function castTop15Vote(pollId) {
@@ -4379,14 +4340,14 @@
             }
 
             if (replies.length === 0) {
-                listEl.innerHTML = `<p class="text-xs text-gray-500">Sin respuestas todavía. Sé el primero en aportar valor.</p>`;
+                setHtmlIfChanged(listEl, `<p class="text-xs text-gray-500">Sin respuestas todavía. Sé el primero en aportar valor.</p>`);
                 return;
             }
 
             const isOwner = currentUser && currentUser.id === member.id;
             const isHost = currentUser && (currentUser.email || '').toLowerCase() === HOST_EMAIL.toLowerCase();
 
-            listEl.innerHTML = replies.map(r => {
+            setHtmlIfChanged(listEl, replies.map(r => {
                 const canSelectWinner = !member.needResolved && (isOwner || isHost);
                 return `
                     <div class="p-3.5 rounded-xl bg-white/5 border ${r.isWinner ? 'border-brand-red bg-brand-red/10' : 'border-white/10'} flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -4420,7 +4381,7 @@
                         )}
                     </div>
                 `;
-            }).join('');
+            }).join(''));
         }
 
         async function submitHelpReply(event) {
@@ -4562,6 +4523,14 @@
 
                 let found = membersDirectory.find(m => m.id === cred.user.uid || (m.email && m.email.toLowerCase() === email.toLowerCase()));
                 if (!found) {
+                    // La lista de miembros puede no haber llegado aún (muchas personas a la vez / mala conexión):
+                    // se consulta el perfil directamente en la nube para NO sobrescribirlo con uno vacío.
+                    const cloudSnap = await get(ref(rtdb, `myflowxx/members/${cred.user.uid}`)).catch(() => null);
+                    if (cloudSnap && cloudSnap.exists()) {
+                        found = cloudSnap.val();
+                    }
+                }
+                if (!found) {
                     found = email.toLowerCase() === HOST_EMAIL.toLowerCase() ? DEFAULT_HOST_PROFILE : {
                         id: cred.user.uid,
                         email: email,
@@ -4604,7 +4573,14 @@
                     showToast(`¡Bienvenido, ${currentUser.name}!`, "fa-solid fa-bolt text-brand-lightRed");
                 }
             } catch (err) {
-                showToast("Correo o contraseña incorrectos (mín. 6 caracteres).", "fa-solid fa-circle-exclamation text-brand-red");
+                const code = (err && err.code) || '';
+                if (code === 'auth/too-many-requests') {
+                    showToast("Demasiados intentos seguidos desde esta conexión. Espera un minuto y vuelve a intentarlo.", "fa-solid fa-hourglass-half text-amber-400");
+                } else if (code === 'auth/network-request-failed') {
+                    showToast("Conexión lenta o sin internet. Revisa tu conexión y vuelve a intentarlo.", "fa-solid fa-wifi text-amber-400");
+                } else {
+                    showToast("Correo o contraseña incorrectos (mín. 6 caracteres).", "fa-solid fa-circle-exclamation text-brand-red");
+                }
             }
         }
 
@@ -4665,6 +4641,10 @@
                 if (err.code === 'auth/email-already-in-use') {
                     showToast("Este correo ya está registrado. Inicia sesión.", "fa-solid fa-circle-exclamation text-brand-red");
                     switchAuthTab('login');
+                } else if (err.code === 'auth/too-many-requests') {
+                    showToast("Demasiadas cuentas creadas desde esta conexión. Espera unos minutos o usa tus datos móviles.", "fa-solid fa-hourglass-half text-amber-400");
+                } else if (err.code === 'auth/network-request-failed') {
+                    showToast("Conexión lenta o sin internet. Revisa tu conexión y vuelve a intentarlo.", "fa-solid fa-wifi text-amber-400");
                 } else {
                     showToast("Error al crear cuenta: revisa el correo y contraseña (mín 6 caracteres).", "fa-solid fa-circle-exclamation text-brand-red");
                 }
@@ -4827,8 +4807,137 @@
             showToast("¡Perfil resumido por la IA y actualizado!", "fa-solid fa-wand-magic-sparkles text-brand-lightRed");
         }
 
+        // ==========================================
+        // EDITOR DE VOTACIONES (SOLO ANFITRIÓN)
+        // ==========================================
+        let hostPollsDraft = null;
+
+        function escapeForAttr(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function parsePollCategory(category) {
+            const match = String(category || '').match(/^(.*?)\s*\(\s*\+?\s*([\d.,]+)\s*pts?\s*\)\s*$/i);
+            if (match) {
+                return { type: match[1].trim() || 'Evento', points: parseFloat(match[2].replace(',', '.')) || 0 };
+            }
+            return { type: String(category || 'Evento').trim() || 'Evento', points: 0 };
+        }
+
+        function renderHostPollsEditor() {
+            const box = document.getElementById('host-polls-editor');
+            if (!box) return;
+            if (!hostPollsDraft) {
+                hostPollsDraft = communityPolls.map(p => {
+                    const parsed = parsePollCategory(p.category);
+                    return { id: p.id, title: p.title || '', type: parsed.type, points: parsed.points };
+                });
+            }
+            if (hostPollsDraft.length === 0) {
+                box.innerHTML = `<p class="text-xs text-gray-500">No hay votaciones. Pulsa «Añadir votación».</p>`;
+                return;
+            }
+            box.innerHTML = hostPollsDraft.map((p, idx) => {
+                const live = communityPolls.find(item => item.id === p.id);
+                const votes = live && Array.isArray(live.votedBy) ? live.votedBy.length : 0;
+                return `
+                <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-mono uppercase text-gray-400 font-bold">Votación ${idx + 1} • ${votes} ${votes === 1 ? 'voto' : 'votos'}</span>
+                        <button type="button" onclick="hostDeletePollRow('${p.id}')" class="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600 border border-red-500/40 text-red-300 hover:text-white font-bold text-[11px] flex items-center space-x-1 transition-all">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Borrar</span>
+                        </button>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="block text-[11px] text-gray-400 font-bold">Nombre</label>
+                        <input type="text" value="${escapeForAttr(p.title)}" oninput="hostPollDraftChange('${p.id}', 'title', this.value)" placeholder="Ej: Villa de Emprendedores en Ibiza" class="w-full bg-black/60 border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div class="space-y-1">
+                            <label class="block text-[11px] text-gray-400 font-bold">Tipo</label>
+                            <input type="text" value="${escapeForAttr(p.type)}" oninput="hostPollDraftChange('${p.id}', 'type', this.value)" placeholder="Viaje, Evento..." class="w-full bg-black/60 border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[11px] text-gray-400 font-bold">Puntos</label>
+                            <input type="number" min="0" step="0.5" value="${escapeForAttr(p.points)}" oninput="hostPollDraftChange('${p.id}', 'points', this.value)" class="w-full bg-black/60 border border-white/15 focus:border-brand-red rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none">
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function hostPollDraftChange(pollId, field, value) {
+            if (!hostPollsDraft) return;
+            const row = hostPollsDraft.find(p => p.id === pollId);
+            if (row) row[field] = value;
+        }
+
+        function hostAddPollRow() {
+            if (!window.isCurrentHostLoggedIn()) return;
+            if (!hostPollsDraft) renderHostPollsEditor();
+            hostPollsDraft.push({ id: 'p' + Date.now(), title: '', type: 'Evento', points: 5 });
+            renderHostPollsEditor();
+            const box = document.getElementById('host-polls-editor');
+            const inputs = box ? box.querySelectorAll('input[type="text"]') : [];
+            if (inputs.length >= 2) inputs[inputs.length - 2].focus();
+        }
+
+        function hostDeletePollRow(pollId) {
+            if (!window.isCurrentHostLoggedIn() || !hostPollsDraft) return;
+            if (hostPollsDraft.length <= 1) {
+                showToast("Tiene que quedar al menos una votación.", "fa-solid fa-circle-exclamation text-amber-400");
+                return;
+            }
+            hostPollsDraft = hostPollsDraft.filter(p => p.id !== pollId);
+            renderHostPollsEditor();
+            showToast("Votación quitada. Pulsa «Guardar votaciones» para confirmarlo.", "fa-solid fa-trash-can text-brand-lightRed");
+        }
+
+        async function hostSavePolls() {
+            if (!window.isCurrentHostLoggedIn() || !hostPollsDraft) return;
+            if (hostPollsDraft.length === 0) {
+                showToast("Tiene que quedar al menos una votación.", "fa-solid fa-circle-exclamation text-amber-400");
+                return;
+            }
+            const emptyTitle = hostPollsDraft.find(p => !String(p.title || '').trim());
+            if (emptyTitle) {
+                showToast("Ponle nombre a todas las votaciones antes de guardar.", "fa-solid fa-circle-exclamation text-brand-red");
+                return;
+            }
+            // Se cogen los votos más recientes de la nube para no perder ninguno
+            const newPolls = hostPollsDraft.map(p => {
+                const live = communityPolls.find(item => item.id === p.id);
+                const votedBy = live && Array.isArray(live.votedBy) ? live.votedBy : [];
+                const pts = Math.max(0, parseFloat(String(p.points).replace(',', '.')) || 0);
+                const type = String(p.type || '').trim() || 'Evento';
+                return {
+                    id: p.id,
+                    category: `${type} (+${pts} pts)`,
+                    title: String(p.title).trim(),
+                    votes: votedBy.length,
+                    votedBy: votedBy
+                };
+            });
+            communityPolls = newPolls;
+            await savePollsToCloud();
+            renderPollsSection();
+            hostPollsDraft = null;
+            renderHostPollsEditor();
+            showToast("¡Votaciones guardadas y actualizadas en todos los móviles!", "fa-solid fa-check text-emerald-400");
+        }
+
+        window.hostPollDraftChange = hostPollDraftChange;
+        window.hostAddPollRow = hostAddPollRow;
+        window.hostDeletePollRow = hostDeletePollRow;
+        window.hostSavePolls = hostSavePolls;
+
         function openHostDashboardModal() {
             if (!window.isCurrentHostLoggedIn()) return;
+            hostPollsDraft = null;
+            renderHostPollsEditor();
             renderHostArbitrationList();
             if (typeof window.updateEvento002SeatsUI === 'function') window.updateEvento002SeatsUI();
             const modal = document.getElementById('host-dashboard-modal');
