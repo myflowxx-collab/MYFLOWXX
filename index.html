@@ -542,7 +542,7 @@
 
                     <div class="relative mt-3.5 aspect-video w-full rounded-2xl bg-black overflow-hidden border border-white/10 flex items-center justify-center shadow-inner group/player">
                         <video id="evento-001-video" 
-                               src="evento-001-1_vxouVfor.mp4" 
+                               src="evento-001-1_vxouVfor.mp4#t=0.1" 
                                playsinline 
                                preload="metadata"
                                class="w-full h-full object-cover cursor-pointer"
@@ -553,12 +553,14 @@
                         <div id="video-play-overlay-2" 
                              onclick="toggleVideoPlay(2)" 
                              class="absolute inset-0 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-pointer transition-opacity duration-300 z-10">
-                            <div class="h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-brand-red/90 border-2 border-white flex items-center justify-center text-white shadow-2xl shadow-brand-red/50 transform group-hover/player:scale-110 transition-transform duration-300">
-                                <i id="play-icon-2" class="fa-solid fa-play text-xl sm:text-2xl ml-1 text-white"></i>
+                            <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.3em] text-gray-200 font-bold drop-shadow-md">Evento</span>
+                            <span class="text-7xl sm:text-9xl font-black text-white leading-none tracking-tighter drop-shadow-[0_4px_24px_rgba(224,62,62,0.6)]">01</span>
+                            <div class="mt-5 inline-flex items-center space-x-2.5 pl-1.5 pr-5 py-1.5 rounded-full bg-brand-red/90 border-2 border-white shadow-2xl shadow-brand-red/50 transform group-hover/player:scale-105 transition-transform duration-300">
+                                <span class="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
+                                    <i id="play-icon-2" class="fa-solid fa-play text-base ml-0.5 text-white"></i>
+                                </span>
+                                <span class="text-sm sm:text-base font-black text-white uppercase tracking-wide">Reproducir</span>
                             </div>
-                            <p class="font-hand text-lg sm:text-2xl text-white font-bold mt-4 drop-shadow-md tracking-wide">
-                                Ver Evento #001 ▶
-                            </p>
                         </div>
 
                         <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-20 flex items-center justify-between opacity-90 hover:opacity-100 transition-opacity">
@@ -602,7 +604,7 @@
             </div>
 
             <div id="evento-panel-2" class="evento-panel hidden calm-enter">
-                <div class="max-w-4xl mx-auto">
+                <div class="max-w-[340px] mx-auto">
                 <div class="w-full rounded-3xl bg-brand-dark border-2 border-white/20 hover:border-brand-red p-3.5 sm:p-5 shadow-2xl shadow-brand-red/10 transition-all duration-300 group">
                     <div class="flex items-center justify-between pb-3 px-2 border-b border-white/10">
                         <div class="flex space-x-1.5 items-center">
@@ -616,12 +618,12 @@
                         </div>
                     </div>
 
-                    <div class="relative mt-3.5 aspect-video w-full rounded-2xl bg-black overflow-hidden border border-white/10 flex items-center justify-center shadow-inner group/player">
+                    <div class="relative mt-3.5 aspect-[9/16] w-full rounded-2xl bg-black overflow-hidden border border-white/10 flex items-center justify-center shadow-inner group/player">
                         <video id="evento-002-video"
-                               src="evento02.mp4"
+                               src="evento02.mp4#t=0.1"
                                playsinline
                                preload="metadata"
-                               class="w-full h-full object-contain cursor-pointer"
+                               class="w-full h-full object-cover cursor-pointer"
                                onclick="toggleVideoPlay(3)">
                             Tu navegador no soporta la reproducción de este vídeo.
                         </video>
@@ -629,12 +631,14 @@
                         <div id="video-play-overlay-3"
                              onclick="toggleVideoPlay(3)"
                              class="absolute inset-0 bg-black/45 backdrop-blur-[2px] flex flex-col items-center justify-center cursor-pointer transition-opacity duration-300 z-10">
-                            <div class="h-16 w-16 sm:h-20 sm:w-20 rounded-full bg-brand-red/90 border-2 border-white flex items-center justify-center text-white shadow-2xl shadow-brand-red/50 transform group-hover/player:scale-110 transition-transform duration-300">
-                                <i id="play-icon-3" class="fa-solid fa-play text-xl sm:text-2xl ml-1 text-white"></i>
+                            <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.3em] text-gray-200 font-bold drop-shadow-md">Evento</span>
+                            <span class="text-7xl sm:text-9xl font-black text-white leading-none tracking-tighter drop-shadow-[0_4px_24px_rgba(224,62,62,0.6)]">02</span>
+                            <div class="mt-5 inline-flex items-center space-x-2.5 pl-1.5 pr-5 py-1.5 rounded-full bg-brand-red/90 border-2 border-white shadow-2xl shadow-brand-red/50 transform group-hover/player:scale-105 transition-transform duration-300">
+                                <span class="h-10 w-10 rounded-full bg-white/15 flex items-center justify-center">
+                                    <i id="play-icon-3" class="fa-solid fa-play text-base ml-0.5 text-white"></i>
+                                </span>
+                                <span class="text-sm sm:text-base font-black text-white uppercase tracking-wide">Reproducir</span>
                             </div>
-                            <p class="font-hand text-lg sm:text-2xl text-white font-bold mt-4 drop-shadow-md tracking-wide">
-                                Ver Evento #002 ▶
-                            </p>
                         </div>
 
                         <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-20 flex items-center justify-between opacity-90 hover:opacity-100 transition-opacity">
