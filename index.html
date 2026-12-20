@@ -3656,7 +3656,7 @@
         // ==========================================
         // APERTURA GLOBAL DE LA NETWORKING APP (la controla el anfitrión)
         // ==========================================
-        let networkingOpenForAll = false;
+        let networkingOpenForAll = true;
 
         function applyNetworkingOpenUI() {
             document.querySelectorAll('.nw-lock-icon').forEach(el => el.classList.toggle('hidden', networkingOpenForAll));
@@ -3683,7 +3683,7 @@
         }
 
         onValue(ref(rtdb, 'myflowxx/settings/networkingOpen'), (snapshot) => {
-            networkingOpenForAll = snapshot.val() === true;
+            networkingOpenForAll = true;
             applyNetworkingOpenUI();
         }, (err) => {
             console.warn("Lectura estado apertura Networking App:", err.message);
